@@ -99,18 +99,7 @@ button{font:inherit;cursor:pointer;border:0}
 <div class="progress-bg"><div class="progress" id="levelProgress"></div></div><div class="progress-caption" id="levelCaption">0 / 60 XP to next level</div>
 </section>
 
-<section class="music-card">
-  <div class="section-head"><h2 class="music-title">🎵 Daily Music Player</h2><span class="progress-caption">MUSIC TIME ♡</span></div>
-  <p class="music-desc">วางลิงก์ YouTube หรือ URL ไฟล์เสียง MP3 แล้วกด LOAD MUSIC</p>
-  <div class="music-input-row">
-    <input class="music-input" id="musicUrl" type="url" placeholder="วางลิงก์ YouTube หรือ MP3 ที่นี่" aria-label="ลิงก์เพลง">
-    <button class="music-load" type="button" onclick="loadMusic()">LOAD MUSIC</button>
-  </div>
-  <div class="music-status" id="musicStatus" aria-live="polite">ยังไม่ได้เลือกเพลง</div>
-  <div class="music-empty" id="musicEmpty">🌷 เพิ่มเพลงโปรดของแพรวพราวได้ที่นี่</div>
-  <div class="music-frame-wrap hidden" id="youtubeWrap"><iframe id="youtubePlayer" title="YouTube music player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-  <audio class="music-audio hidden" id="mp3Player" controls preload="none"></audio>
-</section>
+
 <section class="section-card">
 <div class="section-head"><h2>🌷 Today's Missions</h2><span class="progress-caption" id="missionCount">0 / 5</span></div>
 <p class="section-desc">แตะภารกิจที่ปลดล็อกแล้ว เพื่อเข้าสู่หน้าจับเวลา</p>
@@ -122,6 +111,18 @@ button{font:inherit;cursor:pointer;border:0}
 <div class="section-head"><h2>🎀 Reward Gallery</h2><span class="progress-caption">MISSION COLLECTION</span></div>
 <p class="section-desc">รวมภารกิจทั้งหมด พร้อมบันทึกเวลาที่ทำล่าสุด</p>
 <div class="gallery-grid" id="gallery"></div>
+</section>
+<section class="music-card">
+  <div class="section-head"><h2 class="music-title">🎵 Daily Music Player</h2><span class="progress-caption">MUSIC TIME ♡</span></div>
+  <p class="music-desc">วางลิงก์ YouTube หรือ URL ไฟล์เสียง MP3 แล้วกด LOAD MUSIC</p>
+  <div class="music-input-row">
+    <input class="music-input" id="musicUrl" type="url" placeholder="วางลิงก์ YouTube หรือ MP3 ที่นี่" aria-label="ลิงก์เพลง">
+    <button class="music-load" type="button" onclick="loadMusic()">LOAD MUSIC</button>
+  </div>
+  <div class="music-status" id="musicStatus" aria-live="polite">ยังไม่ได้เลือกเพลง</div>
+  <div class="music-empty" id="musicEmpty">🌷 เพิ่มเพลงโปรดของแพรวพราวได้ที่นี่</div>
+  <div class="music-frame-wrap hidden" id="youtubeWrap"><iframe id="youtubePlayer" title="YouTube music player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <audio class="music-audio hidden" id="mp3Player" controls preload="none"></audio>
 </section>
 <footer class="footer">Made with care for Praewphrao ♡<br>DAILY CARE QUEST</footer>
 </div>
@@ -204,4 +205,4 @@ const li=levelIndex(),l=LEVELS[li],next=LEVELS[li+1];document.getElementById("le
 const list=document.getElementById("missionList");list.innerHTML="";
 data.missions.forEach((m,i)=>{const isDone=done(i),isOpen=unlocked(i);const row=document.createElement("div");row.className="mission-row "+(isDone?"completed":isOpen?"available":"locked");const icon=document.createElement("div");icon.className="mission-icon";icon.textContent=isDone?"✓":isOpen?m.icon:"🔒";const copy=document.createElement("div");copy.className="mission-copy";const title=document.createElement("strong");title.textContent=m.name;const sub=document.createElement("small");sub.textContent=m.minutes+" นาที · "+m.xp+" XP";copy.append(title,sub);const btn=document.createElement("button");btn.className="pill";btn.textContent=isDone?"COMPLETED":isOpen?"OPEN":"LOCKED";btn.disabled=!isOpen||isDone;if(isOpen&&!isDone)btn.onclick=()=>openMission(i);row.append(icon,copy,btn);list.append(row)});
 const n=countDone();document.getElementById("missionCount").textContent=n+" / 5";document.getElementById("dailyProgress").style.width=(n/5*100)+"%";document.getElementById("dailyCaption").textContent=n===5?"ครบทุกภารกิจแล้ว เก่งมากเลย! 🌸":n+" จาก 5 ภารกิจเสร็จแล้ว";
-const gallery=document.getElementById("gallery");gallery.innerHTML="";data.missions.forEach((m,i)=>{const card=document.createElement("div");card.className="gallery-item";const ic=document.createElement("div");ic.className="g-icon";ic.textContent=m.icon;const name=document.createElement("strong");name.textContent=m.name;const desc=document.createElement("small");desc.textContent="MISSION 0"+(i+1)+" · "+m.xp+" XP";c
+const gallery=document.getElementById("gallery");gallery.innerHTML="";data.missions.forEach((m,i)=>{const card=document.createElement("div");card.className="gallery-item";const ic=document.createElement("div");ic.className="g-icon";ic.textContent=m.icon;const name=document.createElement("strong");name.textContent=m.name;const desc=document.createElement("small");desc.textContent="MISSION 0"+(i+1)+" · "+m.xp+" XP";
