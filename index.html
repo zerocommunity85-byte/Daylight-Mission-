@@ -103,7 +103,7 @@ button{font:inherit;cursor:pointer;border:0}
 <section class="section-card">
 <div class="section-head"><h2>🌷 Today's Missions</h2><span class="progress-caption" id="missionCount">0 / 5</span></div>
 <p class="section-desc">แตะภารกิจที่ปลดล็อกแล้ว เพื่อเข้าสู่หน้าจับเวลา</p>
-<div class="mission-list" id="missionList"><div class="mission-row available"><div class="mission-icon">🛁</div><div class="mission-copy"><strong>อาบน้ำ</strong><small>15 นาที · 5 XP</small></div><button class="pill" disabled>OPEN</button></div>
+<div class="mission-list" id="missionList"><div class="mission-row available"><div class="mission-icon">🛁</div><div class="mission-copy"><strong>อาบน้ำ</strong><small>15 นาที · 5 XP</small></div><button class="pill" type="button" onclick="openMission(0)">OPEN</button></div>
 <div class="mission-row locked"><div class="mission-icon">🔒</div><div class="mission-copy"><strong>แปรงฟัน</strong><small>3 นาที · 5 XP</small></div><button class="pill" disabled>LOCKED</button></div>
 <div class="mission-row locked"><div class="mission-icon">🔒</div><div class="mission-copy"><strong>ล้างหน้า</strong><small>3 นาที · 5 XP</small></div><button class="pill" disabled>LOCKED</button></div>
 <div class="mission-row locked"><div class="mission-icon">🔒</div><div class="mission-copy"><strong>ทาครีมหน้า</strong><small>3 นาที · 5 XP</small></div><button class="pill" disabled>LOCKED</button></div>
@@ -156,9 +156,15 @@ const DEFAULT_MISSIONS=[
 const LEVELS=[[0,"Little Seedling","ต้นกล้าตัวน้อย","🌱"],[60,"Sweet Bunny","กระต่ายน้อย","🐰"],[150,"Lovely Daisy","ดอกเดซี่แสนหวาน","🌼"],[270,"Pink Princess","เจ้าหญิงสีชมพู","👑"],[420,"Angel Bloom","นางฟ้าดอกไม้","🪽"],[600,"Dreamy Star","ดวงดาวแห่งความฝัน","⭐"],[840,"Cotton Cloud","ก้อนเมฆแสนนุ่ม","☁️"],[1110,"Lovely Guardian","ผู้พิทักษ์ความน่ารัก","🧸"],[1410,"Moonlight Fairy","ภูติน้อยแห่งแสงจันทร์","🌙"],[1800,"Eternal Blossom","ดอกไม้ที่เบ่งบานตลอดไป","🌷"]];
 const STORAGE_KEY="praewphraoDailyQuest_v3";
 let data;try{data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){data=null}
-if(!data)data={xp:0,startDate:todayKey(),missions:DEFAULT_MISSIONS,daily:{},timer:null};
-if(!data.missions||data.missions.length!==5)data.missions=DEFAULT_MISSIONS;
-if(!data.daily)data.daily={};if(!data.startDate)data.startDate=todayKey();let tick=null;
+if(!data||typeof data!=="object")data={};
+if(!Array.isArray(data.missions)||data.missions.length!==5)data.missions=DEFAULT_MISSIONS.map(m=>({...m}));
+if(!data.daily||typeof data.daily!=="object"||Array.isArray(data.daily))data.daily={};
+if(!Number.isFinite(Number(data.xp)))data.xp=0;else data.xp=Number(data.xp);
+if(!data.startDate||typeof data.startDate!=="string")data.startDate=todayKey();
+if(!("timer" in data))data.timer=null;
+// Normalize each saved daily record so a damaged/old record cannot lock the first mission.
+Object.keys(data.daily).forEach(k=>{const r=data.daily[k];if(Array.isArray(r))data.daily[k]={done:r,times:[]};else if(!r||typeof r!=="object")data.daily[k]={done:[],times:[]};else{if(!Array.isArray(r.done))r.done=[];if(!Array.isArray(r.times))r.times=[];}});
+let tick=null;
 
 function getYouTubeId(value){
   try{
@@ -197,16 +203,12 @@ document.getElementById('musicUrl').addEventListener('keydown',e=>{if(e.key==='E
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dateKeyOffset(key,offset){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+offset);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
-function todayRecord(){const k=todayKey();if(!data.daily[k])data.daily[k]={done:[],times:[]};if(Array.isArray(data.daily[k]))data.daily[k]={done:data.daily[k],times:[]};return data.daily[k]}
+function todayRecord(){const k=todayKey();if(!data.daily[k]||typeof data.daily[k]!=="object"||Array.isArray(data.daily[k]))data.daily[k]={done:[],times:[]};if(!Array.isArray(data.daily[k].done))data.daily[k].done=[];if(!Array.isArray(data.daily[k].times))data.daily[k].times=[];return data.daily[k]}
 function done(i){return !!todayRecord().done[i]}
 function countDone(){return data.missions.filter((m,i)=>done(i)).length}
-function unlocked(i){return i===0||done(i-1)}
+function unlocked(i){if(i===0)return true;return done(i-1)}
 function dayJourney(){const a=new Date(data.startDate+"T12:00:00"),b=new Date(todayKey()+"T12:00:00");return Math.max(1,Math.floor((b-a)/86400000)+1)}
 function streak(){let n=0,k=todayKey();while(data.daily[k]&&data.daily[k].done&&data.daily[k].done.length===5&&data.daily[k].done.every(Boolean)){n++;k=dateKeyOffset(k,-1)}return n}
 function levelIndex(){let n=0;LEVELS.forEach((l,i)=>{if(data.xp>=l[0])n=i});return n}
 function formatFirstVisit(key){const d=new Date(key+"T12:00:00");return isNaN(d.getTime())?"ไม่พบข้อมูล":d.toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"});}
-function formatDateTime(iso){if(!iso)return"ยังไม่เคยทำ";const d=new Date(iso);if(isNaN(d.getTime()))return"ยังไม่เคยทำ";return d.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})}
-function lastDone(i){let latest=null;Object.values(data.daily).forEach(rec=>{if(!rec||!rec.times)return;const t=rec.times[i];if(t&&(!latest||new Date(t)>new Date(latest)))latest=t});return latest}
-function render(){
-document.getElementById("xp").textContent=data.xp;document.getElementById("day").textContent=dayJourney();document.getElementById("streak").textContent=streak();document.getElementById("firstVisit").textContent="เข้าร่วมครั้งแรกเมื่อ: "+formatFirstVisit(data.startDate);
-const li=levelIndex(),l=LEVELS[li],next=LEVELS[li+1];document.getElementById("levelIcon").textContent=l[3];document.getElementById("levelName").textContent=l[1];document.get
+function formatDateTime(iso){if(!iso)return"ยังไม่เคยทำ";const d=new Date(iso);if(isNaN(d.getTime()))return"ยังไม่เคยทำ";return d.toLocaleString("th-TH",{da
