@@ -103,14 +103,22 @@ button{font:inherit;cursor:pointer;border:0}
 <section class="section-card">
 <div class="section-head"><h2>🌷 Today's Missions</h2><span class="progress-caption" id="missionCount">0 / 5</span></div>
 <p class="section-desc">แตะภารกิจที่ปลดล็อกแล้ว เพื่อเข้าสู่หน้าจับเวลา</p>
-<div class="mission-list" id="missionList"></div>
+<div class="mission-list" id="missionList"><div class="mission-row available"><div class="mission-icon">🛁</div><div class="mission-copy"><strong>อาบน้ำ</strong><small>15 นาที · 5 XP</small></div><button class="pill" disabled>OPEN</button></div>
+<div class="mission-row locked"><div class="mission-icon">🔒</div><div class="mission-copy"><strong>แปรงฟัน</strong><small>3 นาที · 5 XP</small></div><button class="pill" disabled>LOCKED</button></div>
+<div class="mission-row locked"><div class="mission-icon">🔒</div><div class="mission-copy"><strong>ล้างหน้า</strong><small>3 นาที · 5 XP</small></div><button class="pill" disabled>LOCKED</button></div>
+<div class="mission-row locked"><div class="mission-icon">🔒</div><div class="mission-copy"><strong>ทาครีมหน้า</strong><small>3 นาที · 5 XP</small></div><button class="pill" disabled>LOCKED</button></div>
+<div class="mission-row locked"><div class="mission-icon">🔒</div><div class="mission-copy"><strong>ทาครีมตัว</strong><small>5 นาที · 5 XP</small></div><button class="pill" disabled>LOCKED</button></div></div>
 <div class="progress-bg"><div class="progress" id="dailyProgress"></div></div>
 <div class="progress-caption" style="text-align:center" id="dailyCaption">เริ่มต้นภารกิจแรกกันเลย!</div>
 </section>
 <section class="section-card">
 <div class="section-head"><h2>🎀 Reward Gallery</h2><span class="progress-caption">MISSION COLLECTION</span></div>
 <p class="section-desc">รวมภารกิจทั้งหมด พร้อมบันทึกเวลาที่ทำล่าสุด</p>
-<div class="gallery-grid" id="gallery"></div>
+<div class="gallery-grid" id="gallery"><div class="gallery-item"><div class="g-icon">🛁</div><strong>อาบน้ำ</strong><small>MISSION 01 · 5 XP</small><div class="last">ทำล่าสุดเมื่อ: ยังไม่เคยทำ</div></div>
+<div class="gallery-item"><div class="g-icon">🪥</div><strong>แปรงฟัน</strong><small>MISSION 02 · 5 XP</small><div class="last">ทำล่าสุดเมื่อ: ยังไม่เคยทำ</div></div>
+<div class="gallery-item"><div class="g-icon">🫧</div><strong>ล้างหน้า</strong><small>MISSION 03 · 5 XP</small><div class="last">ทำล่าสุดเมื่อ: ยังไม่เคยทำ</div></div>
+<div class="gallery-item"><div class="g-icon">🧴</div><strong>ทาครีมหน้า</strong><small>MISSION 04 · 5 XP</small><div class="last">ทำล่าสุดเมื่อ: ยังไม่เคยทำ</div></div>
+<div class="gallery-item"><div class="g-icon">🌷</div><strong>ทาครีมตัว</strong><small>MISSION 05 · 5 XP</small><div class="last">ทำล่าสุดเมื่อ: ยังไม่เคยทำ</div></div></div>
 </section>
 <section class="music-card">
   <div class="section-head"><h2 class="music-title">🎵 Daily Music Player</h2><span class="progress-caption">MUSIC TIME ♡</span></div>
@@ -201,8 +209,4 @@ function formatDateTime(iso){if(!iso)return"ยังไม่เคยทำ";c
 function lastDone(i){let latest=null;Object.values(data.daily).forEach(rec=>{if(!rec||!rec.times)return;const t=rec.times[i];if(t&&(!latest||new Date(t)>new Date(latest)))latest=t});return latest}
 function render(){
 document.getElementById("xp").textContent=data.xp;document.getElementById("day").textContent=dayJourney();document.getElementById("streak").textContent=streak();document.getElementById("firstVisit").textContent="เข้าร่วมครั้งแรกเมื่อ: "+formatFirstVisit(data.startDate);
-const li=levelIndex(),l=LEVELS[li],next=LEVELS[li+1];document.getElementById("levelIcon").textContent=l[3];document.getElementById("levelName").textContent=l[1];document.getElementById("levelSub").textContent="Level "+(li+1)+" · "+l[2];document.getElementById("levelProgress").style.width=next?Math.min(100,(data.xp-l[0])/(next[0]-l[0])*100)+"%":"100%";document.getElementById("levelCaption").textContent=next?data.xp+" / "+next[0]+" XP to next level":"MAX LEVEL ✨";
-const list=document.getElementById("missionList");list.innerHTML="";
-data.missions.forEach((m,i)=>{const isDone=done(i),isOpen=unlocked(i);const row=document.createElement("div");row.className="mission-row "+(isDone?"completed":isOpen?"available":"locked");const icon=document.createElement("div");icon.className="mission-icon";icon.textContent=isDone?"✓":isOpen?m.icon:"🔒";const copy=document.createElement("div");copy.className="mission-copy";const title=document.createElement("strong");title.textContent=m.name;const sub=document.createElement("small");sub.textContent=m.minutes+" นาที · "+m.xp+" XP";copy.append(title,sub);const btn=document.createElement("button");btn.className="pill";btn.textContent=isDone?"COMPLETED":isOpen?"OPEN":"LOCKED";btn.disabled=!isOpen||isDone;if(isOpen&&!isDone)btn.onclick=()=>openMission(i);row.append(icon,copy,btn);list.append(row)});
-const n=countDone();document.getElementById("missionCount").textContent=n+" / 5";document.getElementById("dailyProgress").style.width=(n/5*100)+"%";document.getElementById("dailyCaption").textContent=n===5?"ครบทุกภารกิจแล้ว เก่งมากเลย! 🌸":n+" จาก 5 ภารกิจเสร็จแล้ว";
-const gallery=document.getElementById("gallery");gallery.innerHTML="";data.missions.forEach((m,i)=>{const card=document.createElement("div");card.className="gallery-item";const ic=document.createElement("div");ic.className="g-icon";ic.textContent=m.icon;const name=document.createElement("strong");name.textContent=m.name;const desc=document.createElement("small");desc.textContent="MISSION 0"+(i+1)+" · "+m.xp+" XP";
+const li=levelIndex(),l=LEVELS[li],next=LEVELS[li+1];document.getElementById("levelIcon").textContent=l[3];document.getElementById("levelName").textContent=l[1];document.get
