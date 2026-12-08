@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Care Quest | Praew</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --pink:#f4a9c8;
+  --darkpink:#e77ba8;
+  --cream:#fff9f4;
+  --purple:#b8a5e8;
+  --text:#594b59;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:'Kanit',sans-serif;
+  background:linear-gradient(145deg,#fff4f8,#fffaf1);
+  color:var(--text);
+}
+header {
+  text-align:center;
+  padding:30px 15px 20px;
+}
+.profile {
+  width:115px;height:115px;
+  object-fit:cover;
+  border-radius:50%;
+  border:5px solid white;
+  box-shadow:0 5px 20px #e9a9c788;
+}
+h1 { margin:12px 0 0;font-size:27px;color:#d66e9c; }
+.subtitle { color:#a88b9b;font-size:14px; }
+.container { max-width:650px;margin:auto;padding:12px 16px 40px; }
+.card {
+  background:white;
+  border-radius:20px;
+  padding:18px;
+  margin:13px 0;
+  box-shadow:0 5px 18px #dca9c522;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+.stat {
+  background:#fff1f6;
+  border-radius:15px;
+  text-align:center;
+  padding:13px 5px;
+}
+.stat strong { display:block;font-size:21px;color:#d66e9c; }
+.stat span { font-size:12px;color:#a88b9b; }
+h2 { font-size:19px;margin:0 0 13px;color:#cf7099; }
+.progress-bg {
+  height:12px;background:#f8e6ee;
+  border-radius:20px;overflow:hidden;margin-top:12px;
+}
+.progress {
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#f5a9c8,#c4a8ed);
+  transition:.3s;
+}
+.mission {
+  border:1px solid #f4e4eb;
+  border-radius:16px;
+  padding:15px;
+  margin:10px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.mission.locked { opacity:.48;background:#fafafa; }
+.mission.done { background:#fff3f7;border-color:#e9a3c2; }
+.mission-icon { font-size:27px; }
+.mission-info { flex:1;min-width:0; }
+.mission-info strong { display:block;font-size:15px; }
+.mission-info small { color:#a88b9b; }
+button {
+  font-family:inherit;
+  border:0;border-radius:12px;
+  padding:9px 14px;
+  background:#e88caf;color:white;
+  font-size:13px;cursor:pointer;
+}
+button:disabled { background:#d8d1d6;cursor:not-allowed; }
+button.secondary { background:#c2afe9; }
+button.light { background:#fff0f6;color:#c76d94; }
+.timer {
+  font-size:42px;
+  text-align:center;
+  color:#d66e9c;
+  font-weight:600;
+  margin:8px;
+}
+.timer-actions { display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
+.level-title { text-align:center;font-size:22px;color:#d66e9c; }
+.level-emoji { font-size:38px;text-align:center; }
+.history-day {
+  display:flex;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid #f5eaf0;
+  font-size:14px;
+}
+.reward {
+  display:inline-block;
+  background:#fff1f6;
+  padding:10px 13px;border-radius:12px;
+  margin:4px;font-size:13px;
+}
+input {
+  font-family:inherit;padding:10px;
+  border:1px solid #edccda;border-radius:10px;
+  width:100%;margin:5px 0;
+}
+footer { text-align:center;color:#c49bad;font-size:12px;padding:20px; }
+.hidden { display:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="profile"
+  src="https://drive.google.com/uc?export=view&id=1X27_yAdeM1vnBMjFAMqGiOsl-fap8XPt"
+  alt="Praew Profile"
+  onerror="this.style.display='none'">
+  <h1>Daily Care Quest 🌷</h1>
+  <div class="subtitle">A little mission, a lovely day.</div>
+  <div style="margin-top:8px;color:#d78eae">PLAYER : PRAEW</div>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <div class="stats">
+      <div class="stat">
+        <strong id="xp">0</strong>
+        <span>✨ TOTAL XP</span>
+      </div>
+      <div class="stat">
+        <strong id="day">1</strong>
+        <span>📅 DAY JOURNEY</span>
+      </div>
+      <div class="stat">
+        <strong id="streak">0</strong>
+        <span>🔥 DAILY STREAK</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="level-emoji" id="levelEmoji">🌱</div>
+    <div class="level-title" id="levelName">Little Seedling</div>
+    <p style="text-align:center;font-size:13px;color:#aa91a0" id="levelText">Level 1</p>
+    <div class="progress-bg"><div class="progress" id="levelProgress"></div></div>
+    <p style="text-align:center;font-size:12px" id="xpNext"></p>
+  </section>
+
+  <section class="card">
+    <h2>🌸 Today's Missions</h2>
+    <p style="font-size:13px;color:#aa91a0;margin-top:-7px">
+      Complete each mission to unlock the next one.
+    </p>
+    <div id="missions"></div>
+    <div class="progress-bg"><div class="progress" id="dailyProgress"></div></div>
+    <p id="progressText" style="text-align:center;font-size:13px"></p>
+  </section>
+
+  <section class="card" id="timerCard">
+    <h2>⏰ Mission Timer</h2>
+    <p id="timerMission" style="text-align:center;color:#aa91a0">เลือกภารกิจที่ปลดล็อกแล้ว</p>
+    <div class="timer" id="timer">00:00</div>
+    <div class="timer-actions">
+      <button onclick="startTimer()">START</button>
+      <button class="secondary" onclick="pauseTimer()">PAUSE</button>
+      <button class="light" onclick="resetTimer()">RESET</button>
+    </div>
+    <p style="font-size:12px;text-align:center;color:#aa91a0">
+      หมดเวลาแล้วไม่ถือว่าภารกิจสำเร็จ ต้องกดเสร็จแล้วด้วยตัวเอง
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>🎁 Reward Gallery</h2>
+    <div id="rewards"></div>
+  </section>
+
+  <section class="card">
+    <h2>📖 Mission History</h2>
+    <div id="history"></div>
+  </section>
+
+  <section class="card">
+    <h2>🔐 Admin Mode</h2>
+    <p style="font-size:13px;color:#aa91a0">
+      สำหรับปรับชื่อภารกิจ เวลา และ XP
+    </p>
+    <div id="adminLogin">
+      <input id="pin" type="password" placeholder="Enter Admin PIN">
+      <button onclick="loginAdmin()">LOGIN</button>
+    </div>
+    <div id="adminPanel" class="hidden">
+      <div id="adminMissions"></div>
+      <button onclick="saveAdmin()">SAVE CHANGES</button>
+      <button class="light" onclick="logoutAdmin()">LOGOUT</button>
+    </div>
+    <p style="font-size:11px;color:#bba6b2">Default PIN: 2468</p>
+  </section>
+
+</main>
+
+<footer>
+  Made with love for Praew ♡<br>
+  DAILY CARE QUEST · VERSION 1.0
+</footer>
+
+<script>
+const defaultMissions = [
+  {name:"อาบน้ำ",icon:"🛁",minutes:10,xp:5},
+  {name:"แปรงฟัน",icon:"🪥",minutes:2,xp:5},
+  {name:"ล้างหน้า",icon:"🫧",minutes:2,xp:5},
+  {name:"ทาครีมหน้า",icon:"🧴",minutes:2,xp:5},
+  {name:"ทาครีมตัว",icon:"🌷",minutes:3,xp:5}
+];
+
+let data = JSON.parse(localStorage.getItem("praewQuest") || "null");
+
+if(!data) {
+  data = {
+    xp:0,
+    startDate:today(),
+    missions:defaultMissions,
+    daily:{},
+    timer:{index:null,endAt:null,remaining:0,running:false}
+  };
+}
+
+function today() {
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function dateAdd(date,days) {
+  const d = new Date(date+"T12:00:00");
+  d.setDate(d.getDate()+days);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function save() {
+  localStorage.setItem("praewQuest",JSON.stringify(data));
+}
+function todayData() {
+  if(!data.daily[today()]) data.daily[today()] = [];
+  return data.daily[today()];
+}
+function completedCount() {
+  return todayData().filter(Boolean).length;
+}
+function dayNumber() {
+  const a = new Date(data.startDate+"T12:00:00");
+  const b = new Date(today()+"T12:00:00");
+  return Math.max(1,Math.floor((b-a)/86400000)+1);
+}
+function streakCount() {
+  let count=0;
+  let d=today();
+  while(data.daily[d] && data.daily[d].length===5 && data.daily[d].every(Boolean)) {
+    count++;
+    d=dateAdd(d,-1);
+  }
+  return count;
+}
+const levels = [
+  [0,"Little Seedling","ต้นกล้าตัวน้อย","🌱"],
+  [60,"Sweet Bunny","กระต่ายน้อย","🐰"],
+  [150,"Lovely Daisy","ดอกเดซี่แสนหวาน","🌼"],
+  [270,"Pink Princess","เจ้าหญิงสีชมพู","👑"],
+  [420,"Angel Bloom","นางฟ้าดอกไม้","🪽"],
+  [600,"Dreamy Star","ดวงดาวแห่งความฝัน","⭐"],
+  [840,"Cotton Cloud","ก้อนเมฆแสนนุ่ม","☁️"],
+  [1110,"Lovely Guardian","ผู้พิทักษ์ความน่ารัก","🧸"],
+  [1410,"Moonlight Fairy","ภูติน้อยแห่งแสงจันทร์","🌙"],
+  [1800,"Eternal Blossom","ดอกไม้ที่เบ่งบานตลอดไป","🌷"]
+];
+function currentLevel() {
+  let result=0;
+  levels.forEach((l,i)=>{if(data.xp>=l[0])result=i;});
+  return result;
+}
+function render() {
+  const count=completedCount();
+  document.getElementById("xp").textContent=data.xp;
+  document.getElementById("day").textContent=dayNumber();
+  document.getElementById("streak").textContent=streakCount();
+
+  const li=currentLevel(), level=levels[li], next=levels[li+1];
+  document.getElementById("levelEmoji").textContent=level[3];
+  document.getElementById("levelName").textContent=level[1];
+  document.getElementById("levelText").textContent="Level "+(li+1)+" · "+level[2];
+  document.getElementById("levelProgress").style.width=next ?
+    Math.min(100,(data.xp-level[0])/(next[0]-level[0])*100)+"%" : "100%";
+  document.getElementById("xpNext").textContent=next ?
+    data.xp+" / "+next[0]+" XP to next level" : "MAX LEVEL ✨";
+
+  document.getElementById("dailyProgress").style.width=(count/5*100)+"%";
+  document.getElementById("progressText").textContent=count+" / 5 missions completed";
+
+  const area=document.getElementById("missions");
+  area.innerHTML="";
+  data.missions.forEach((m,i)=>{
+    const done=!!todayData()[i];
+    const unlocked=i===0 || !!todayData()[i-1];
+    const div=document.createElement("div");
+    div.className="mission"+(done?" done":"")+(unlocked?"":" locked");
+    const icon=document.createElement("div");
+    icon.className="mission-icon";
+    icon.textContent=done?"✅":unlocked?m.icon:"🔒";
+    const info=document.createElement("div");
+    info.className="mission-info";
+    const name=document.createElement("strong");
+    name.textContent=m.name;
+    const small=document.createElement("small");
+    small.textContent=m.minutes+" minutes · "+m.xp+" XP";
+    info.append(name,small);
+    const btn=document.createElement("button");
+    btn.textContent=done?"DONE":unlocked?"SELECT":"LOCKED";
+    btn.disabled=!unlocked||done;
+    if(done)btn.className="light";
+    btn.onclick=()=>selectMission(i);
+    div.append(icon,info,btn);
+    area.append(div);
+  });
+
+  const reward=document.getElementById("rewards");
+  reward.innerHTML="";
+  levels.forEach((l,i)=>{
+    const item=document.createElement("span");
+    item.className="reward";
+    item.textContent=(data.xp>=l[0]?"🔓 ":"🔒 ")+l[3]+" "+l[1];
+    reward.append(item);
+  });
+
+  const hist=document.getElementById("history");
+  hist.innerHTML="";
+  Object.keys(data.daily).sort().reverse().slice(0,14).forEach(d=>{
+    const n=data.daily[d].filter(Boolean).length;
+    const row=document.createElement("div");
+    row.className="history-day";
+    const a=document.createElement("span");
+    a.textContent=d;
+    const b=document.createElement("strong");
+    b.textContent=n+"/5 "+(n===5?"🌟":"");
+    row.append(a,b);
+    hist.append(row);
+  });
+  if(!hist.innerHTML)hist.textContent="ยังไม่มีประวัติภารกิจ";
+}
+let selected=null;
+let timerInterval=null;
+function selectMission(i) {
+  if(i>0&&!todayData()[i-1])return;
+  if(todayData()[i])return;
+  selected=i;
+  data.timer={index:i,endAt:null,remaining:data.missions[i].minutes*60,running:false};
+  document.getElementById("timerMission").textContent=data.missions[i].name;
+  updateTimerDisplay();
+  save();
+}
+function remainingSeconds() {
+  if(data.timer.running && data.timer.endAt) {
+    return Math.max(0,Math.ceil((data.timer.endAt-Date.now())/1000));
+  }
+  return data.timer.remaining||0;
+}
+function updateTimerDisplay() {
+  if(data.timer.index===null) {
+    document.getElementById("timer").textContent="00:00";
+    return;
+  }
+  const s=remainingSeconds();
+  document.getElementById("timer").textContent=
+    String(Math.floor(s/60)).padStart(2,"0")+":"+
+    String(s%60).padStart(2,"0");
+  if(s===0 && data.timer.running) {
+    data.timer.running=false;
+    data.timer.remaining=0;
+    data.timer.endAt=null;
+    save();
+    clearInterval(timerInterval);
+    timerInterval=null;
+  }
+}
+function startTimer() {
+  if(data.timer.index===null) {
+    alert("กรุณาเลือกภารกิจก่อน");
+    return;
+  }
+  if(data.timer.running)return;
+  if(data.timer.remaining<=0)data.timer.remaining=data.missions[data.timer.index].minutes*60;
+  data.timer.endAt=Date.now()+data.timer.remaining*1000;
+  data.timer.running=true;
+  save();
+  if(timerInterval)clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{updateTimerDisplay();save();},250);
+}
+function pauseTimer() {
+  if(!data.timer.running)return;
+  data.timer.remaining=remainingSeconds();
+  data.timer.running=false;
+  data.timer.endAt=null;
+  if(timerInterval)clearInterval(timerInterval);
+  timerInterval=null;
+  save();
+  updateTimerDisplay();
+}
+function resetTimer() {
+  if(data.timer.index===null)return;
+  data.timer.running=false;
+  data.timer.endAt=null;
+  data.timer.remaining=data.missions[data.timer.index].minutes*60;
+  if(timerInterval)clearInterval(timerInterval);
+  timerInterval=null;
+  save();
+  updateTimerDisplay();
+}
+function completeMission(i) {
+  if(todayData()[i])return;
+  if(i>0&&!todayData()[i-1])return;
+  todayData()[i]=true;
+  data.xp+=Number(data.missions[i].xp);
+  if(data.timer.index===i)pauseTimer();
+  save();
+  render();
+  if(completedCount()===5)alert("ภารกิจวันนี้ครบแล้ว! เก่งมาก 🌷");
+}
+function loginAdmin() {
+  if(document.getElementById("pin").value!=="2468") {
+    alert("PIN ไม่ถูกต้อง");
+    return;
+  }
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  renderAdmin();
+}
+function logoutAdmin() {
+  document.getElementById("adminLogin").classList.remove("hidden");
+  document.getElementById("adminPanel").classList.add("hidden");
+}
+function renderAdmin() {
+  const box=document.getElementById("adminMissions");
+  box.innerHTML="";
+  data.missions.forEach((m,i)=>{
+    const label=document.createElement("p");
+    label.textContent="Mission "+(i+1);
+    const name=document.createElement("input");
+    name.id="name"+i;name.value=m.name;name.placeholder="Mission name";
+    const time=document.createElement("input");
+    time.id="time"+i;time.type="number";time.min="1";time.value=m.minutes;
+    time.placeholder="Minutes";
+    const xp=document.createElement("input");
+    xp.id="xp"+i;xp.type="number";xp.min="0";xp.value=m.xp;
+    xp.placeholder="XP";
+    box.append(label,name,time,xp);
+  });
+}
+function saveAdmin() {
+  data.missions.forEach((m,i)=>{
+    m.name=document.getElementById("name"+i).value;
+    m.minutes=Math.max(1,Number(document.getElementById("time"+i).value)||1);
+    m.xp=Math.max(0,Number(document.getElementById("xp"+i).value)||0);
+  });
+  save();render();alert("บันทึกการตั้งค่าแล้ว");
+}
+document.getElementById("missions").addEventListener("click",e=>{
+  const btn=e.target.closest("button");
+  if(!btn)return;
+  const mission=e.target.closest(".mission");
+  if(!mission)return;
+  const index=[...mission.parentNode.children].indexOf(mission);
+  if(btn.textContent==="SELECT")selectMission(index);
+});
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)updateTimerDisplay();
+});
+if(data.timer && data.timer.index!==null) {
+  selected=data.timer.index;
+  document.getElementById("timerMission").textContent=data.missions[selected].name;
+  if(data.timer.running) {
+    timerInterval=setInterval(()=>{updateTimerDisplay();save();},250);
+  }
+}
+render();
+updateTimerDisplay();
+save();
+</script>
+</body>
+  </html>
+  
