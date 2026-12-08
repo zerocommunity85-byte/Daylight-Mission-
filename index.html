@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer;border:0}
 .avatar{position:relative;z-index:1;width:112px;height:112px;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 5px 18px #b96f963d;background:#fff0f6}
 .avatar-fallback{position:absolute;inset:5px;border-radius:50%;display:grid;place-items:center;background:#fff0f6;color:#d477a0;font-size:37px;pointer-events:none}
 .hero h1{margin:5px 0 0;font-size:27px;color:#a94f7c;font-weight:600}.hero p{margin:2px 0 0;color:#a66d89;font-size:13px}
-.hero .tag{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid #fff9;border-radius:30px;background:#fff7;color:#9d6480;font-size:11px}
+.hero .tag{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid #fff9;border-radius:30px;background:#fff7;color:#9d6480;font-size:11px}\n.first-visit{margin-top:9px;color:#a66d89;font-size:11px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .stat{background:#fff;border:1px solid #fff;border-radius:18px;padding:13px 7px;text-align:center;box-shadow:0 5px 18px #dca9c51c}
 .stat strong{display:block;color:var(--pink-dark);font:800 22px 'Nunito',sans-serif}.stat span{font-size:11px;color:var(--muted)}
@@ -71,6 +71,7 @@ button{font:inherit;cursor:pointer;border:0}
 </div>
 <h1>แพรวพราว 🌸</h1><p>Daily Care Quest · Your lovely little missions</p>
 <div class="tag">♡ PLAYER PROFILE ♡</div>
+<div class="first-visit" id="firstVisit">เข้าร่วมครั้งแรก: กำลังบันทึก...</div>
 </header>
 <div class="stats">
 <div class="stat"><strong id="xp">0</strong><span>✨ TOTAL XP</span></div>
@@ -120,7 +121,7 @@ const STORAGE_KEY="praewphraoDailyQuest_v3";
 let data;try{data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){data=null}
 if(!data)data={xp:0,startDate:todayKey(),missions:DEFAULT_MISSIONS,daily:{},timer:null};
 if(!data.missions||data.missions.length!==5)data.missions=DEFAULT_MISSIONS;
-if(!data.daily)data.daily={};let tick=null;
+if(!data.daily)data.daily={};if(!data.startDate)data.startDate=todayKey();let tick=null;
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dateKeyOffset(key,offset){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+offset);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
@@ -131,10 +132,10 @@ function unlocked(i){return i===0||done(i-1)}
 function dayJourney(){const a=new Date(data.startDate+"T12:00:00"),b=new Date(todayKey()+"T12:00:00");return Math.max(1,Math.floor((b-a)/86400000)+1)}
 function streak(){let n=0,k=todayKey();while(data.daily[k]&&data.daily[k].done&&data.daily[k].done.length===5&&data.daily[k].done.every(Boolean)){n++;k=dateKeyOffset(k,-1)}return n}
 function levelIndex(){let n=0;LEVELS.forEach((l,i)=>{if(data.xp>=l[0])n=i});return n}
-function formatDateTime(iso){if(!iso)return"ยังไม่เคยทำ";const d=new Date(iso);if(isNaN(d.getTime()))return"ยังไม่เคยทำ";return d.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})}
+function formatFirstVisit(key){const d=new Date(key+"T12:00:00");return isNaN(d.getTime())?"ไม่พบข้อมูล":d.toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"});}\nfunction formatDateTime(iso){if(!iso)return"ยังไม่เคยทำ";const d=new Date(iso);if(isNaN(d.getTime()))return"ยังไม่เคยทำ";return d.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})}
 function lastDone(i){let latest=null;Object.values(data.daily).forEach(rec=>{if(!rec||!rec.times)return;const t=rec.times[i];if(t&&(!latest||new Date(t)>new Date(latest)))latest=t});return latest}
 function render(){
-document.getElementById("xp").textContent=data.xp;document.getElementById("day").textContent=dayJourney();document.getElementById("streak").textContent=streak();
+document.getElementById("xp").textContent=data.xp;document.getElementById("day").textContent=dayJourney();document.getElementById("streak").textContent=streak();document.getElementById("firstVisit").textContent="เข้าร่วมครั้งแรกเมื่อ: "+formatFirstVisit(data.startDate);
 const li=levelIndex(),l=LEVELS[li],next=LEVELS[li+1];document.getElementById("levelIcon").textContent=l[3];document.getElementById("levelName").textContent=l[1];document.getElementById("levelSub").textContent="Level "+(li+1)+" · "+l[2];document.getElementById("levelProgress").style.width=next?Math.min(100,(data.xp-l[0])/(next[0]-l[0])*100)+"%":"100%";document.getElementById("levelCaption").textContent=next?data.xp+" / "+next[0]+" XP to next level":"MAX LEVEL ✨";
 const list=document.getElementById("missionList");list.innerHTML="";
 data.missions.forEach((m,i)=>{const isDone=done(i),isOpen=unlocked(i);const row=document.createElement("div");row.className="mission-row "+(isDone?"completed":isOpen?"available":"locked");const icon=document.createElement("div");icon.className="mission-icon";icon.textContent=isDone?"✓":isOpen?m.icon:"🔒";const copy=document.createElement("div");copy.className="mission-copy";const title=document.createElement("strong");title.textContent=m.name;const sub=document.createElement("small");sub.textContent=m.minutes+" นาที · "+m.xp+" XP";copy.append(title,sub);const btn=document.createElement("button");btn.className="pill";btn.textContent=isDone?"COMPLETED":isOpen?"OPEN":"LOCKED";btn.disabled=!isOpen||isDone;if(isOpen&&!isDone)btn.onclick=()=>openMission(i);row.append(icon,copy,btn);list.append(row)});
@@ -154,7 +155,7 @@ function resumeTimer(){const t=data.timer;if(!t||t.phase!=="paused")return;t.pha
 function resetTimer(){const t=data.timer;if(!t)return;if(tick){clearInterval(tick);tick=null}t.phase="ready";t.remaining=data.missions[t.index].minutes*60;t.endAt=null;save();showPart("readyArea")}
 function completeCurrentMission(){const t=data.timer;if(!t)return;const i=t.index;if(done(i)||!unlocked(i))return;const rec=todayRecord();rec.done[i]=true;rec.times[i]=new Date().toISOString();data.xp+=Number(data.missions[i].xp)||0;data.timer=null;save();if(tick){clearInterval(tick);tick=null}document.getElementById("timerScreen").classList.add("hidden");render();if(countDone()===5)setTimeout(()=>alert("ทำครบทุกภารกิจแล้ว! วันนี้เก่งมากเลย แพรวพราว 🌷"),100)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&data.timer){const t=data.timer;if(t.phase==="countdown"||t.phase==="running"){if(t.phase==="running")t.remaining=Math.max(0,Math.ceil((t.endAt-Date.now())/1000));updateTimerView()}}});
-render();
+save();render();
 </script>
 </body>
 </html>
