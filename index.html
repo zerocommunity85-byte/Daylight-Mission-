@@ -1,316 +1,979 @@
+
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fff5f9" />
-  <title>Daily Care Quest ♡</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --pink:#e99abb; --pink-dark:#ca7098; --pink-soft:#fdeaf2;
-      --pink-pale:#fff5f9; --cream:#fffaf2; --ink:#5d4b55;
-      --muted:#a58d99; --white:#fff; --line:#f4dce7;
-      --shadow:0 12px 32px rgba(190,119,151,.12);
-      --radius:24px;
-    }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; color:var(--ink);
-      background:radial-gradient(circle at 10% 0%,#ffeaf2 0,transparent 32%),
-                 radial-gradient(circle at 95% 20%,#fff0dc 0,transparent 28%),var(--pink-pale);
-      font-family:'Mali',cursive; transition:background .25s;
-    }
-    body.en { font-family:'Nunito',sans-serif; }
-    button { font:inherit; cursor:pointer; }
-    .shell { width:min(1040px,calc(100% - 30px)); margin:0 auto; padding:22px 0 50px; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px; position:relative; }
-    .brand { font-weight:700; color:var(--pink-dark); font-size:clamp(20px,4vw,27px); letter-spacing:-.5px; }
-    .menu-wrap { position:relative; z-index:10; }
-    .menu-button {
-      width:44px;height:44px;border:1px solid var(--line);border-radius:15px;
-      background:rgba(255,255,255,.9);color:var(--pink-dark);font-size:22px;
-      display:grid;place-items:center;box-shadow:0 5px 15px rgba(190,119,151,.1);
-      transition:transform .2s,background .2s;
-    }
-    .menu-button:hover { transform:translateY(-2px);background:#fff; }
-    .language-menu {
-      position:absolute;right:0;top:52px;width:176px;padding:8px;
-      background:#fff;border:1px solid var(--line);border-radius:17px;
-      box-shadow:var(--shadow);display:none;animation:pop .16s ease-out;
-    }
-    .language-menu.open { display:block; }
-    @keyframes pop { from{opacity:0;transform:translateY(-5px) scale(.98)} to{opacity:1;transform:none} }
-    .lang-option {
-      display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;
-      border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:left;
-      font-weight:700;font-size:14px;
-    }
-    .lang-option:hover,.lang-option.active { background:var(--pink-soft);color:var(--pink-dark); }
-    .hero {
-      background:rgba(255,255,255,.88);border:1px solid #f7e3eb;border-radius:30px;
-      padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);display:grid;
-      grid-template-columns:100px 1fr;gap:20px;align-items:center;margin-bottom:18px;
-    }
-    .avatar {
-      width:100px;height:100px;border-radius:28px;object-fit:cover;
-      background:var(--pink-soft);border:4px solid #fff;box-shadow:0 5px 18px rgba(190,119,151,.16);
-    }
-    .avatar-fallback { display:grid;place-items:center;font-size:42px; }
-    h1 { margin:0 0 5px;font-size:clamp(23px,4vw,32px);color:#bd6f93;line-height:1.25; }
-    .subtitle { margin:0;color:var(--muted);font-size:14px; }
-    .stats { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px; }
-    .stat { background:#fff8fb;border:1px solid #f8e6ed;border-radius:17px;padding:12px;text-align:center; }
-    .stat .value { font-size:20px;font-weight:800;color:var(--pink-dark);display:block; }
-    .stat .label { font-size:11px;color:var(--muted);display:block;margin-top:2px; }
-    .panel { background:rgba(255,255,255,.9);border:1px solid #f7e3eb;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px; }
-    .section-head { display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px; }
-    h2 { margin:0;color:#bd6f93;font-size:20px; }
-    .hint { color:var(--muted);font-size:12px; }
-    .level-line { height:12px;background:#f8e9ef;border-radius:99px;overflow:hidden;margin:12px 0 7px; }
-    .level-fill { height:100%;width:0;background:linear-gradient(90deg,#f4b5ce,#d987ad);border-radius:99px;transition:width .35s; }
-    .level-meta { display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted); }
-    .mission-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
-    .mission {
-      border:1px solid var(--line);border-radius:19px;padding:15px;background:#fff;
-      display:flex;align-items:center;gap:12px;min-width:0;transition:transform .18s,box-shadow .18s;
-    }
-    .mission:not(.locked):hover { transform:translateY(-2px);box-shadow:0 8px 18px rgba(190,119,151,.1); }
-    .mission.locked { opacity:.53;background:#fffafd; }
-    .mission.done { background:#fff7fa;border-color:#efc7d8; }
-    .mission-icon { flex:0 0 44px;width:44px;height:44px;border-radius:15px;background:#fff0f6;display:grid;place-items:center;font-size:23px; }
-    .mission-copy { flex:1;min-width:0; }
-    .mission-name { font-weight:700;font-size:14px; }
-    .mission-status { color:var(--muted);font-size:11px;margin-top:3px; }
-    .mission-action { border:0;border-radius:12px;padding:8px 11px;background:var(--pink-soft);color:var(--pink-dark);font-weight:700;font-size:12px;white-space:nowrap; }
-    .mission-action:disabled { cursor:not-allowed;background:#f5f0f2;color:#b7a9af; }
-    .timer-box { margin-top:16px;background:var(--cream);border:1px dashed #f0d8c4;border-radius:19px;padding:17px;text-align:center; }
-    .timer-title { font-weight:700;color:#b77d8f;font-size:14px; }
-    .timer-number { font-family:'Nunito',sans-serif;font-size:38px;font-weight:900;color:var(--pink-dark);margin:4px 0; }
-    .timer-controls { display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px; }
-    .btn { border:0;border-radius:13px;padding:10px 16px;font-weight:700;font-size:13px; }
-    .btn-primary { background:linear-gradient(135deg,#efa9c5,#d982a8);color:#fff;box-shadow:0 5px 12px rgba(210,126,164,.2); }
-    .btn-light { background:#fff;border:1px solid var(--line);color:var(--pink-dark); }
-    .btn:disabled { opacity:.45;cursor:not-allowed; }
-    .gallery { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px; }
-    .gallery-card { background:#fff9fc;border:1px solid var(--line);border-radius:16px;padding:13px; }
-    .gallery-top { display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px; }
-    .gallery-time { color:var(--muted);font-size:11px;margin-top:7px;line-height:1.5; }
-    .empty { color:var(--muted);font-size:13px;text-align:center;padding:20px;grid-column:1/-1; }
-    .footer { text-align:center;color:#c49bab;font-size:12px;padding:5px 0 0; }
-    .toast { position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#6b5360;color:#fff;padding:11px 17px;border-radius:14px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:var(--shadow); }
-    .toast.show { opacity:1;transform:translate(-50%,0); }
-    @media(max-width:650px) {
-      .hero { grid-template-columns:76px 1fr;gap:14px;padding:18px; }
-      .avatar { width:76px;height:76px;border-radius:22px; }
-      .stats { grid-template-columns:repeat(2,1fr); }
-      .mission-list { grid-template-columns:1fr; }
-      .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .panel { padding:17px; }
-    }
-    @media(max-width:390px) {
-      .mission { flex-wrap:wrap; }
-      .mission-action { margin-left:56px; }
-      .gallery { grid-template-columns:1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Care Quest</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #e99bbd;
+  --pink-dark: #cf719d;
+  --pink-light: #fff0f6;
+  --cream: #fffaf5;
+  --text: #735465;
+  --muted: #ad91a0;
+  --white: #ffffff;
+  --green: #9cc9ae;
+  --shadow: 0 8px 25px rgba(196, 125, 157, .12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: linear-gradient(145deg, #fff8fa, #fff0f5, #fffaf5);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* LOGIN */
+
+.login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(145deg, #fff4f8, #ffe6f0);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 27px;
+  text-align: center;
+  background: white;
+  border: 1px solid #f8dce8;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.login-icon {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.login-card h1 {
+  margin: 0;
+  color: var(--pink-dark);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.login-card p {
+  color: var(--muted);
+  margin: 8px 0 25px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #f0d4e0;
+  border-radius: 14px;
+  outline: none;
+  text-align: center;
+  letter-spacing: 3px;
+  color: var(--text);
+  background: #fffafd;
+}
+
+.login-input:focus {
+  border-color: var(--pink);
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  background: var(--pink);
+  color: white;
+  font-weight: 900;
+}
+
+.login-button:hover {
+  background: var(--pink-dark);
+}
+
+.login-error {
+  min-height: 22px;
+  margin-top: 12px;
+  color: #d66c86;
+  font-size: 13px;
+}
+
+/* MAIN */
+
+#app {
+  display: none;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 18px 50px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--pink-dark);
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.logout-button {
+  border: 1px solid #f2d8e3;
+  background: white;
+  color: var(--pink-dark);
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.card {
+  background: rgba(255,255,255,.92);
+  border: 1px solid #f5e1e9;
+  border-radius: 22px;
+  padding: 19px;
+  box-shadow: var(--shadow);
+  margin-bottom: 17px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #f5c9dc;
+  background: var(--pink-light);
+}
+
+.profile h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.profile p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 900;
+  margin: 0 0 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  padding: 13px 6px;
+  border-radius: 16px;
+  text-align: center;
+  background: #fff3f8;
+}
+
+.stat-icon {
+  font-size: 21px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--pink-dark);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  background: #f8e7ee;
+  border-radius: 20px;
+  margin-top: 9px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #f2b5cf, #d77fa9);
+  transition: width .3s;
+}
+
+.level-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+/* MISSIONS */
+
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mission {
+  min-width: 0;
+  min-height: 180px;
+  padding: 15px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #f4dce7;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 4px 14px rgba(196,125,157,.07);
+}
+
+.mission:last-child {
+  grid-column: 2;
+}
+
+.mission.locked {
+  opacity: .48;
+  background: #f8f5f6;
+}
+
+.mission.completed {
+  border: 1px solid #b9ddc7;
+  background: #f5fff8;
+}
+
+.mission-icon {
+  font-size: 29px;
+  margin-bottom: 7px;
+}
+
+.mission-name {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 900;
+}
+
+.mission-time {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mission-status {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--pink-dark);
+}
+
+.mission.completed .mission-status {
+  color: #65a981;
+}
+
+.mission-button {
+  margin-top: 9px;
+  width: 100%;
+  padding: 8px 5px;
+  border: none;
+  border-radius: 10px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.mission-button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+/* TIMER */
+
+.timer-box {
+  text-align: center;
+}
+
+.timer-name {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.timer-display {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--pink-dark);
+  margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.action-button {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  background: var(--pink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.action-button.secondary {
+  color: var(--pink-dark);
+  background: var(--pink-light);
+}
+
+.action-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* JOURNEY */
+
+.journey-text {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.footer {
+  text-align: center;
+  padding: 18px 0;
+  color: #c5a5b4;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media(max-width: 480px) {
+  #app {
+    padding: 17px 12px 35px;
+  }
+
+  .mission-list {
+    gap: 8px;
+  }
+
+  .mission {
+    min-height: 165px;
+    padding: 12px 5px;
+  }
+
+  .mission-name {
+    font-size: 11px;
+  }
+
+  .mission-time {
+    font-size: 10px;
+  }
+
+  .mission-button {
+    font-size: 10px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand">Daily Care Quest <span aria-hidden="true">♡</span></div>
-      <div class="menu-wrap">
-        <button class="menu-button" id="menuButton" aria-label="Open language menu" aria-expanded="false">☰</button>
-        <div class="language-menu" id="languageMenu" role="menu">
-          <button class="lang-option" data-lang="th" role="menuitem"><span>🇹🇭</span><span>ภาษาไทย</span></button>
-          <button class="lang-option" data-lang="en" role="menuitem"><span>🇬🇧</span><span>English</span></button>
-        </div>
-      </div>
-    </header>
 
-    <section class="hero">
-      <img class="avatar" id="avatar" src="received_984303241048374.jpeg" alt="Praewphrao profile"
-           onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='grid'">
-      <div class="avatar avatar-fallback" id="avatarFallback" style="display:none">🌷</div>
-      <div>
-        <h1 data-i18n="welcome">สวัสดี แพรวพราว ♡</h1>
-        <p class="subtitle" data-i18n="subtitle">ภารกิจเล็ก ๆ เพื่อดูแลตัวเองในทุกวัน</p>
-        <div class="stats">
-          <div class="stat"><span class="value" id="xpValue">0</span><span class="label" data-i18n="totalXp">คะแนน XP</span></div>
-          <div class="stat"><span class="value" id="levelValue">1</span><span class="label" data-i18n="level">เลเวล</span></div>
-          <div class="stat"><span class="value" id="dayValue">1</span><span class="label" data-i18n="journey">วันที่เดินทาง</span></div>
-          <div class="stat"><span class="value" id="streakValue">0</span><span class="label" data-i18n="streak">สตรีค (วัน)</span></div>
-        </div>
-      </div>
-    </section>
+<!-- LOGIN SCREEN -->
 
-    <section class="panel">
-      <div class="section-head">
-        <h2 data-i18n="levelProgress">🌸 ความก้าวหน้าของเลเวล</h2>
-        <span class="hint" id="levelName">Little Seedling 🌱</span>
-      </div>
-      <div class="level-line"><div class="level-fill" id="levelFill"></div></div>
-      <div class="level-meta"><span id="levelXp">0 XP</span><span id="nextLevelXp">60 XP</span></div>
-    </section>
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-icon">🌷</div>
+    <h1>Daily Care Quest</h1>
+    <p>A little care, a little progress, every day.</p>
 
-    <section class="panel">
-      <div class="section-head">
-        <h2 data-i18n="dailyMissions">🧸 ภารกิจประจำวัน</h2>
-        <span class="hint" id="missionCount">0 / 7</span>
-      </div>
-      <div class="mission-list" id="missionList"></div>
-      <div class="timer-box">
-        <div class="timer-title" data-i18n="timerTitle">⏳ ตัวจับเวลาภารกิจ</div>
-        <div class="hint" id="timerMission" data-i18n="chooseMission">เลือกภารกิจที่ปลดล็อกเพื่อเริ่มต้น</div>
-        <div class="timer-number" id="timerDisplay">00:00</div>
-        <div class="timer-controls">
-          <button class="btn btn-primary" id="startTimer" disabled data-i18n="start">เริ่มจับเวลา</button>
-          <button class="btn btn-light" id="pauseTimer" disabled data-i18n="pause">พัก</button>
-          <button class="btn btn-light" id="resetTimer" disabled data-i18n="reset">เริ่มใหม่</button>
-          <button class="btn btn-primary" id="claimXp" disabled data-i18n="claim">เสร็จแล้ว! รับ XP ♡</button>
-        </div>
-        <p class="hint" id="timerNote" data-i18n="timerNote">เมื่อเวลาหมดแล้ว กดรับ XP เพื่อบันทึกภารกิจ</p>
-      </div>
-    </section>
+    <form id="loginForm">
+      <input
+        class="login-input"
+        id="passwordInput"
+        type="password"
+        placeholder="Enter access code"
+        autocomplete="off"
+        required
+      >
+      <button class="login-button" type="submit">
+        Enter Your Quest ✨
+      </button>
+    </form>
 
-    <section class="panel">
-      <div class="section-head">
-        <h2 data-i18n="rewardGallery">🎀 คลังความสำเร็จ</h2>
-        <span class="hint" data-i18n="galleryHint">เวลาที่ทำสำเร็จล่าสุด</span>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+
+<main id="app">
+
+  <header class="header">
+    <div>
+      <div class="brand">🌸 Daily Care Quest</div>
+      <div class="subtitle">YOUR DAILY SELF-CARE ADVENTURE</div>
+    </div>
+
+    <button class="logout-button" id="logoutButton">
+      Log Out
+    </button>
+  </header>
+
+  <section class="card profile">
+    <img
+      src="received_984303241048374.jpeg"
+      alt="Profile"
+      onerror="this.style.display='none'"
+    >
+    <div>
+      <h2>Hello, Praewphrao! 💗</h2>
+      <p>Make today a little more wonderful.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">Your Progress ✨</h3>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-value" id="xpValue">0</div>
+        <div class="stat-label">TOTAL XP</div>
       </div>
-      <div class="gallery" id="gallery"></div>
-    </section>
-    <div class="footer" data-i18n="footer">ทำทีละนิดก็เก่งมากแล้วนะ ♡</div>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="stat">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value" id="levelValue">1</div>
+        <div class="stat-label">LEVEL</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-value" id="streakValue">0</div>
+        <div class="stat-label">STREAK</div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px">
+      <div class="level-info">
+        <span id="levelText">Level 1</span>
+        <span id="levelProgressText">0 / 50 XP</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="levelProgress"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">Today's Missions 🌷</h3>
+    <p class="journey-text" id="missionProgressText">
+      Complete your missions one by one!
+    </p>
+    <div class="progress-track" style="margin-bottom:16px">
+      <div class="progress-fill" id="dailyProgress"></div>
+    </div>
+
+    <div class="mission-list" id="missionList"></div>
+  </section>
+
+  <section class="card timer-box">
+    <h3 class="section-title">Mission Timer ⏰</h3>
+    <div class="timer-name" id="timerName">
+      Select an unlocked mission to begin.
+    </div>
+
+    <div class="timer-display" id="timerDisplay">00:00</div>
+
+    <div class="timer-buttons">
+      <button class="action-button" id="startTimer" disabled>
+        Start
+      </button>
+      <button class="action-button secondary" id="pauseTimer" disabled>
+        Pause
+      </button>
+      <button class="action-button secondary" id="resetTimer" disabled>
+        Reset
+      </button>
+      <button class="action-button" id="claimXP" disabled>
+        Claim 5 XP
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">Your Journey 💕</h3>
+    <p class="journey-text" id="journeyText">
+      Your journey starts today. Keep going!
+    </p>
+  </section>
+
+  <div class="footer">
+    MADE WITH LOVE · DAILY CARE QUEST 🌸
+  </div>
+
+</main>
 
 <script>
-(() => {
-  'use strict';
-  const STORAGE_KEY = 'praewphraoDailyQuest_v3';
-  const LANG_KEY = 'praewphraoQuestLanguage';
-  const missions = [
-    { id:'bath', icon:'🛁', th:'อาบน้ำ', en:'Take a shower', seconds:600 },
-    { id:'teeth', icon:'🪥', th:'แปรงฟัน', en:'Brush your teeth', seconds:180 },
-    { id:'dry', icon:'💨', th:'เป่าผม', en:'Dry your hair', seconds:300 },
-    { id:'hair', icon:'🧖', th:'บำรุงผม', en:'Care for your hair', seconds:180 },
-    { id:'facewash', icon:'🫧', th:'ล้างหน้า', en:'Wash your face', seconds:120 },
-    { id:'facecream', icon:'🧴', th:'ทาครีมหน้า', en:'Apply face cream', seconds:60 },
-    { id:'bodycream', icon:'🌷', th:'ทาครีมตัว', en:'Apply body lotion', seconds:120 }
-  ];
-  const levels = [
-    {xp:0,th:'ต้นกล้าตัวน้อย 🌱',en:'Little Seedling 🌱'},
-    {xp:60,th:'กระต่ายแสนหวาน 🐰',en:'Sweet Bunny 🐰'},
-    {xp:150,th:'เดซี่แสนสวย 🌼',en:'Lovely Daisy 🌼'},
-    {xp:270,th:'เจ้าหญิงสีชมพู 👑',en:'Pink Princess 👑'},
-    {xp:420,th:'ดอกไม้นางฟ้า 🪽',en:'Angel Bloom 🪽'},
-    {xp:600,th:'ดาวแห่งความฝัน ⭐',en:'Dreamy Star ⭐'},
-    {xp:840,th:'ปุยเมฆแสนนุ่ม ☁️',en:'Cotton Cloud ☁️'},
-    {xp:1110,th:'ผู้พิทักษ์แสนหวาน 🧸',en:'Lovely Guardian 🧸'},
-    {xp:1410,th:'ภูตแห่งแสงจันทร์ 🌙',en:'Moonlight Fairy 🌙'},
-    {xp:1800,th:'ดอกไม้นิรันดร์ 🌷',en:'Eternal Blossom 🌷'}
-  ];
-  const words = {
-    th:{welcome:'สวัสดี แพรวพราว ♡',subtitle:'ภารกิจเล็ก ๆ เพื่อดูแลตัวเองในทุกวัน',totalXp:'คะแนน XP',level:'เลเวล',journey:'วันที่เดินทาง',streak:'สตรีค (วัน)',levelProgress:'🌸 ความก้าวหน้าของเลเวล',dailyMissions:'🧸 ภารกิจประจำวัน',timerTitle:'⏳ ตัวจับเวลาภารกิจ',chooseMission:'เลือกภารกิจที่ปลดล็อกเพื่อเริ่มต้น',start:'เริ่มจับเวลา',pause:'พัก',resume:'ทำต่อ',reset:'เริ่มใหม่',claim:'เสร็จแล้ว! รับ XP ♡',timerNote:'เมื่อเวลาหมดแล้ว กดรับ XP เพื่อบันทึกภารกิจ',rewardGallery:'🎀 คลังความสำเร็จ',galleryHint:'เวลาที่ทำสำเร็จล่าสุด',footer:'ทำทีละนิดก็เก่งมากแล้วนะ ♡',locked:'🔒 ทำภารกิจก่อนหน้าให้สำเร็จ',done:'สำเร็จแล้ววันนี้ ✓',ready:'พร้อมเริ่ม',select:'เลือก',empty:'ยังไม่มีภารกิจที่สำเร็จ มาเริ่มกันเลยนะ ♡',completed:'สำเร็จ',timerDone:'หมดเวลาแล้ว! กดรับ XP ได้เลย',xpEarned:'เยี่ยมมาก! ได้รับ 5 XP ♡',alreadyDone:'ภารกิจนี้สำเร็จแล้ววันนี้',allDone:'เก่งมาก! ทำครบทุกภารกิจวันนี้แล้ว 🌷',started:'เริ่มจับเวลาแล้ว',paused:'พักเวลาแล้ว',resetDone:'รีเซ็ตเวลาแล้ว',levelUp:'เลเวลอัป! ยินดีด้วย ♡',day:'วันที่',mins:'นาที',secs:'วินาที'},
-    en:{welcome:'Hello, Praewphrao ♡',subtitle:'Little daily missions to take care of yourself',totalXp:'Total XP',level:'Level',journey:'Journey day',streak:'Day streak',levelProgress:'🌸 Level Progress',dailyMissions:'🧸 Daily Missions',timerTitle:'⏳ Mission Timer',chooseMission:'Choose an unlocked mission to begin',start:'Start timer',pause:'Pause',resume:'Resume',reset:'Reset',claim:'Completed! Claim XP ♡',timerNote:'When the timer ends, claim XP to save your mission',rewardGallery:'🎀 Reward Gallery',galleryHint:'Most recent completion time',footer:'Every little step is a lovely achievement ♡',locked:'🔒 Complete the previous mission first',done:'Completed today ✓',ready:'Ready to begin',select:'Select',empty:'No completed missions yet. Let’s begin ♡',completed:'Completed',timerDone:'Time is up! Claim your XP',xpEarned:'Lovely work! You earned 5 XP ♡',alreadyDone:'This mission is already completed today',allDone:'Amazing! All daily missions completed 🌷',started:'Timer started',paused:'Timer paused',resetDone:'Timer reset',levelUp:'Level up! Congratulations ♡',day:'Day',mins:'min',secs:'sec'}
-  };
-  let lang = localStorage.getItem(LANG_KEY) || 'th';
-  if (!words[lang]) lang = 'th';
-  let state = loadState();
-  let selectedId = null, remaining = 0, interval = null, timerRunning = false, timerFinished = false;
-  const $ = id => document.getElementById(id);
-  const today = () => new Date().toLocaleDateString('en-CA');
-  const t = key => words[lang][key] || key;
-  const missionName = m => m[lang];
+/* SETTINGS */
 
-  function freshState() {
-    return {version:4,xp:0,startDate:today(),streak:0,lastStreakDate:null,doneByDate:{},lastCompleted:{}};
+const ACCESS_CODE = "1/3/69";
+
+const missions = [
+  {
+    id: "bath",
+    name: "Take a Shower",
+    icon: "🛁",
+    seconds: 15 * 60
+  },
+  {
+    id: "teeth",
+    name: "Brush Your Teeth",
+    icon: "🪥",
+    seconds: 5 * 60
+  },
+  {
+    id: "dry",
+    name: "Dry Your Hair",
+    icon: "💨",
+    seconds: 3 * 60
+  },
+  {
+    id: "hair",
+    name: "Hair Care",
+    icon: "🧖",
+    seconds: 5 * 60
+  },
+  {
+    id: "face",
+    name: "Wash Your Face",
+    icon: "🫧",
+    seconds: 3 * 60
+  },
+  {
+    id: "facecream",
+    name: "Apply Face Cream",
+    icon: "🧴",
+    seconds: 3 * 60
+  },
+  {
+    id: "bodycream",
+    name: "Apply Body Lotion",
+    icon: "🌷",
+    seconds: 3 * 60
   }
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return freshState();
-      const parsed = JSON.parse(raw);
-      const s = freshState();
-      if (parsed && typeof parsed === 'object') {
-        s.xp = Math.max(0,Number(parsed.xp)||0);
-        s.startDate = typeof parsed.startDate === 'string' ? parsed.startDate : s.startDate;
-        s.streak = Math.max(0,Number(parsed.streak)||0);
-        s.lastStreakDate = parsed.lastStreakDate || null;
-        s.doneByDate = parsed.doneByDate && typeof parsed.doneByDate === 'object' ? parsed.doneByDate : {};
-        s.lastCompleted = parsed.lastCompleted && typeof parsed.lastCompleted === 'object' ? parsed.lastCompleted : {};
-        // Migrate older five-task data by matching known task names/IDs. New tasks start incomplete.
-        const oldDone = Array.isArray(parsed.done) ? parsed.done : null;
-        if (oldDone && !s.doneByDate[today()]) {
-          const oldIds = ['bath','teeth','facewash','facecream','bodycream'];
-          const mapped = {};
-          oldIds.forEach((id,i) => { if (oldDone[i]) mapped[id] = true; });
-          s.doneByDate[today()] = mapped;
-        }
-      }
-      return s;
-    } catch (_) { return freshState(); }
+];
+
+const STORAGE_KEY = "praewphraoDailyQuest_v3";
+
+function todayKey() {
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+function createDefaultData() {
+  return {
+    xp: 0,
+    streak: 0,
+    lastCompletedDay: "",
+    firstVisit: todayKey(),
+    days: {}
+  };
+}
+
+let data;
+
+try {
+  data = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    || createDefaultData();
+} catch {
+  data = createDefaultData();
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function getToday() {
+  if (!data.days[todayKey()]) {
+    data.days[todayKey()] = {
+      completed: []
+    };
+    saveData();
   }
-  function save() {
-    try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
-    catch (_) { showToast(lang==='th'?'บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์':'Could not save progress. Check browser storage.'); }
+
+  return data.days[todayKey()];
+}
+
+let selectedMission = null;
+let remainingSeconds = 0;
+let timerInterval = null;
+let timerFinished = false;
+
+/* LOGIN */
+
+const loginScreen = document.getElementById("loginScreen");
+const app = document.getElementById("app");
+
+function showApp() {
+  loginScreen.style.display = "none";
+  app.style.display = "block";
+  render();
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const entered = document.getElementById("passwordInput").value;
+
+  if (entered === ACCESS_CODE) {
+    sessionStorage.setItem("dailyCareLoggedIn", "true");
+    document.getElementById("loginError").textContent = "";
+    showApp();
+  } else {
+    document.getElementById("loginError").textContent =
+      "Incorrect access code. Please try again.";
   }
-  function dayDone() { return state.doneByDate[today()] || {}; }
-  function isDone(id) { return !!dayDone()[id]; }
-  function isUnlocked(index) { return index===0 || isDone(missions[index-1].id); }
-  function currentLevel() {
-    let index=0;
-    for (let i=0;i<levels.length;i++) if(state.xp>=levels[i].xp) index=i;
-    return index;
+});
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+  sessionStorage.removeItem("dailyCareLoggedIn");
+  stopTimer();
+  app.style.display = "none";
+  loginScreen.style.display = "flex";
+  document.getElementById("passwordInput").value = "";
+});
+
+/* DATE AND JOURNEY */
+
+function daysBetween(start, end) {
+  const a = new Date(start + "T00:00:00");
+  const b = new Date(end + "T00:00:00");
+  return Math.max(1, Math.floor((b - a) / 86400000) + 1);
+}
+
+/* MISSION SYSTEM */
+
+function isCompleted(id) {
+  return getToday().completed.includes(id);
+}
+
+function isUnlocked(index) {
+  if (index === 0) return true;
+
+  return missions
+    .slice(0, index)
+    .every(m => isCompleted(m.id));
+}
+
+function completeMission(id) {
+  const today = getToday();
+
+  if (today.completed.includes(id)) return;
+
+  const index = missions.findIndex(m => m.id === id);
+
+  if (index < 0 || !isUnlocked(index)) return;
+
+  today.completed.push(id);
+  data.xp += 5;
+
+  const allComplete = missions.every(m =>
+    today.completed.includes(m.id)
+  );
+
+  if (allComplete && data.lastCompletedDay !== todayKey()) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const yesterdayKey = [
+      yesterday.getFullYear(),
+      String(yesterday.getMonth() + 1).padStart(2, "0"),
+      String(yesterday.getDate()).padStart(2, "0")
+    ].join("-");
+
+    data.streak = data.lastCompletedDay === yesterdayKey
+      ? data.streak + 1
+      : 1;
+
+    data.lastCompletedDay = todayKey();
   }
-  function nextLevel() { const i=currentLevel(); return levels[i+1] || null; }
-  function updateStreakIfComplete() {
-    const complete = missions.every(m=>isDone(m.id));
-    if (!complete || state.lastStreakDate===today()) return false;
-    const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
-    const y = yesterday.toLocaleDateString('en-CA');
-    state.streak = state.lastStreakDate===y ? state.streak+1 : 1;
-    state.lastStreakDate=today();
-    return true;
-  }
-  function render() {
-    document.documentElement.lang=lang;
-    document.body.classList.toggle('en',lang==='en');
-    document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t(key))el.textContent=t(key);});
-    document.querySelectorAll('.lang-option').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-    $('xpValue').textContent=state.xp;
-    $('levelValue').textContent=currentLevel()+1;
-    const start = new Date(state.startDate+'T00:00:00');
-    const now = new Date(today()+'T00:00:00');
-    $('dayValue').textContent=Math.max(1,Math.floor((now-start)/86400000)+1);
-    $('streakValue').textContent=state.streak;
-    const li=currentLevel(), next=nextLevel(), base=levels[li].xp;
-    $('levelName').textContent=levels[li][lang];
-    $('levelXp').textContent=state.xp+' XP';
-    $('nextLevelXp').textContent=next ? next.xp+' XP' : 'MAX';
-    const pct=next ? Math.max(0,Math.min(100,(state.xp-base)/(next.xp-base)*100)) : 100;
-    $('levelFill').style.width=pct+'%';
-    const count=missions.filter(m=>isDone(m.id)).length;
-    $('missionCount').textContent=count+' / '+missions.length;
-    $('missionList').innerHTML='';
-    missions.forEach((m,i)=>{
-      const done=isDone(m.id), unlocked=isUnlocked(i);
-      const card=document.createElement('div');
-      card.className='mission'+(done?' done':'')+(!unlocked?' locked':'');
-      const status=done?t('done'):(!unlocked?t('locked'):t('ready'));
-      card.innerHTML=`<div class="mission-icon">${m.icon}</div><div class="mission-copy"><div class="mission-name"></div><div class="mission-status"></div></div><button class="mission-action" ${(!unlocked||done)?'disabled':''}></button>`;
-      card.querySelector('.mission-name').textContent=missionName(m);
-      card.querySelector('.mission-status').textContent=status;
-      const btn=card.querySelector('button');
-      btn.textContent=done?'✓':t('select');
-      btn.addEventListener('click',()=>selectMission(m.id));
-      $('missionList').appendChild(card);
+
+  saveData();
+  stopTimer();
+  selectedMission = null;
+  remainingSeconds = 0;
+  timerFinished = false;
+
+  render();
+}
+
+/* RENDER */
+
+function render() {
+  const today = getToday();
+  const completedCount = missions.filter(m =>
+    today.completed.includes(m.id)
+  ).length;
+
+  const level = Math.floor(data.xp / 50) + 1;
+  const currentLevelXP = data.xp % 50;
+
+  document.getElementById("xpValue").textContent = data.xp;
+  document.getElementById("levelValue").textContent = level;
+  document.getElementById("streakValue").textContent = data.streak;
+
+  document.getElementById("levelText").textContent =
+    "Level " + level;
+
+  document.getElementById("levelProgressText").textContent =
+    currentLevelXP + " / 50 XP";
+
+  document.getElementById("levelProgress").style.width =
+    (currentLevelXP / 50 * 100) + "%";
+
+  document.getElementById("missionProgressText").textContent =
+    completedCount + " / 7 missions completed today.";
+
+  document.getElementById("dailyProgress").style.width =
+    (completedCount / 7 * 100) + "%";
+
+  document.getElementById("journeyText").textContent =
+    "You have been on your self-care journey for " +
+    daysBetween(data.firstVisit, todayKey()) +
+    " day(s). Every little step counts! 💗";
+
+  const list = document.getElementById("missionList");
+  list.innerHTML = "";
+
+  missions.forEach((mission, index) => {
+    const completed = isCompleted(mission.id);
+    const unlocked = isUnlocked(index);
+
+    const minutes = mission.seconds / 60;
+
+    const card = document.createElement("div");
+    card.className = "mission";
+
+    if (completed) card.classList.add("completed");
+    if (!unlocked) card.classList.add("locked");
+
+    const icon = document.createElement("div");
+    icon.className = "mission-icon";
+    icon.textContent = mission.icon;
+
+    const name = document.createElement("div");
+    name.className = "mission-name";
+    name.textContent = mission.name;
+
+    const time = document.createElement("div");
+    time.className = "mission-time";
+    time.textContent = minutes + " min · 5 XP";
+
+    const status = document.createElement("div");
+    status.className = "mission-status";
+    status.textContent = completed
+      ? "✓ COMPLETED"
+      : unlocked
+        ? "UNLOCKED"
+        : "🔒 LOCKED";
+
+    const button = document.createElement("button");
+    button.className = "mission-button";
+
+    button.textContent = completed
+      ? "Completed"
+      : unlocked
+        ? "Select Mission"
+        : "Locked";
+
+    button.disabled = completed || !unlocked;
+
+    button.addEventListener("click", function() {
+      selectMission(index);
     });
-    renderGallery();
-    updateTimerUi();
+
+    card.append(icon, name, time, status, button);
+    list.appendChild(card);
+  });
+}
+
+/* TIMER */
+
+function formatTime(seconds) {
+  const min = Math.floor(seconds / 60);
+  const sec = seconds % 60;
+
+  return String(min).padStart(2, "0") + ":" +
+    String(sec).padStart(2, "0");
+}
+
+function updateTimerDisplay() {
+  document.getElementById("timerDisplay").textContent =
+    formatTime(remainingSeconds);
+}
+
+function selectMission(index) {
+  if (!isUnlocked(index) || isCompleted(missions[index].id)) return;
+
+  stopTimer();
+
+  selectedMission = missions[index];
+  remainingSeconds = selectedMission.seconds;
+  timerFinished = false;
+
+  document.getElementById("timerName").textContent =
+    selectedMission.icon + " " + selectedMission.name;
+
+  document.getElementById("startTimer").disabled = false;
+  document.getElementById("pauseTimer").disabled = true;
+  document.getElementById("resetTimer").disabled = false;
+  document.getElementById("claimXP").disabled = true;
+
+  updateTimerDisplay();
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
   }
-  function renderGallery() {
-    const box=$('gallery'); box.innerHTML='';
-   
+}
+
+function startTimer() {
+  if (!selectedMission || timerFinished || timerInterval) return;
+
+  document.getElementById("startTimer").disabled = true;
+  document.getElementById("pauseTimer").disabled = false;
+
+  timerInterval = setInterval(function() {
+    if (remainingSeconds > 0) {
+      remainingSeconds--;
+      updateTimerDisplay();
+    }
+
+    if (remainingSeconds <= 0) {
+      stopTimer();
+      timerFinished = true;
+
+      document.getElementById("timerName").textContent =
+        "🎉 Time is up! Claim your reward.";
+
+      document.getElementById("startTimer").disabled = true;
+      document.getElementById("pauseTimer").disabled = true;
+      document.getElementById("claimXP").disabled = false;
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  stopTimer();
+  document.getElementById("startTimer").disabled =
+    !selectedMission || timerFinished;
+
+  document.getElementById("pauseTimer").disabled = true;
+}
+
+function resetTimer() {
+  if (!selectedMission) return;
+
+  stopTimer();
+  remainingSeconds = selectedMission.seconds;
+  timerFinished = false;
+
+  document.getElementById("timerName").textContent =
+    selectedMission.icon + " " + selectedMission.name;
+
+  document.getElementById("startTimer").disabled = false;
+  document.getElementById("pauseTimer").disabled = true;
+  document.getElementById("claimXP").disabled = true;
+
+  updateTimerDisplay();
+}
+
+document.getElementById("startTimer").addEventListener("click", startTimer);
+document.getElementById("pauseTimer").addEventListener("click", pauseTimer);
+document.getElementById("resetTimer").addEventListener("click", resetTimer);
+
+document.getElementById("claimXP").addEventListener("click", function() {
+  if (!selectedMission || !timerFinished) return;
+  completeMission(selectedMission.id);
+});
+
+/* INITIALIZE */
+
+updateTimerDisplay();
+
+if (sessionStorage.getItem("dailyCareLoggedIn") === "true") {
+  showApp();
+}
+</script>
+
+</body>
+</html>
