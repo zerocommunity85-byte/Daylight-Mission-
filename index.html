@@ -15,11 +15,9 @@
   --pink: #e99bb7;
   --pink-dark: #d9789b;
   --pink-light: #fff0f5;
-  --cream: #fffaf5;
   --text: #725d67;
   --muted: #a58c95;
   --green: #83c99a;
-  --white: #ffffff;
 }
 
 * {
@@ -94,24 +92,24 @@ button:disabled {
   margin-bottom: 25px;
 }
 
-.profile img {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid white;
-  box-shadow: 0 4px 15px #e9b5c7;
-}
-
+.profile img,
 .profile-placeholder {
   width: 76px;
   height: 76px;
   border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 4px 15px #e9b5c7;
+}
+
+.profile img {
+  object-fit: cover;
+}
+
+.profile-placeholder {
   background: var(--pink-light);
   display: grid;
   place-items: center;
   font-size: 35px;
-  border: 4px solid white;
 }
 
 /* Stats */
@@ -185,14 +183,13 @@ button:disabled {
 }
 
 .mission-grid {
-  display: grid !important;
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  visibility: visible;
 }
 
 .mission-card {
-  display: flex !important;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -202,7 +199,6 @@ button:disabled {
   padding: 20px 8px;
   min-height: 145px;
   box-shadow: 0 4px 15px #e9cbd5;
-  visibility: visible;
   color: var(--text);
 }
 
@@ -240,7 +236,7 @@ button:disabled {
   grid-column: 2;
 }
 
-/* Screens */
+/* Panels */
 
 .panel {
   background: white;
@@ -273,6 +269,8 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+/* Buttons */
+
 .btn {
   padding: 12px 24px;
   border-radius: 30px;
@@ -299,6 +297,13 @@ button:disabled {
 .btn-disabled {
   background: #dddddd;
   color: #888888;
+}
+
+.btn-reset {
+  background: #fff0f0;
+  color: #d87979;
+  border: 1px solid #f5d0d0;
+  margin-top: 22px;
 }
 
 .button-row {
@@ -382,10 +387,12 @@ button:disabled {
         <strong id="levelValue">1</strong>
         <span>LEVEL</span>
       </div>
+
       <div class="stat">
         <strong id="xpValue">0</strong>
         <span>TOTAL XP</span>
       </div>
+
       <div class="stat">
         <strong id="streakValue">0</strong>
         <span>STREAK 🔥</span>
@@ -397,17 +404,28 @@ button:disabled {
         <span>Daily Progress 🌷</span>
         <span id="progressText">0 / 7</span>
       </div>
+
       <div class="progress-track">
         <div class="progress-fill" id="progressFill"></div>
       </div>
+
       <p style="font-size:12px;color:#a58c95;margin:10px 0 0;">
         Journey Day <span id="journeyDay">1</span>
+      </p>
+      <p style="font-size:12px;color:#a58c95;margin:5px 0 0;">
+        Started: <span id="startDateText"></span>
       </p>
     </div>
 
     <h2 class="section-title">Your Daily Missions 🌸</h2>
 
     <div class="mission-grid" id="missionGrid"></div>
+
+    <div style="text-align:center;">
+      <button class="btn btn-reset" onclick="resetAllProgress()">
+        Reset All Progress 🔄
+      </button>
+    </div>
 
   </section>
 
@@ -482,87 +500,30 @@ button:disabled {
 </main>
 
 <script>
+/* ==================================
+   MISSION DATA
+================================== */
+
 const missions = [
-  {
-    id: 1,
-    title: "Take a Shower",
-    emoji: "🛁",
-    seconds: 15 * 60
-  },
-  {
-    id: 2,
-    title: "Brush Your Teeth",
-    emoji: "🪥",
-    seconds: 5 * 60
-  },
-  {
-    id: 3,
-    title: "Dry Your Hair",
-    emoji: "💨",
-    seconds: 3 * 60
-  },
-  {
-    id: 4,
-    title: "Hair Care",
-    emoji: "🧖",
-    seconds: 5 * 60
-  },
-  {
-    id: 5,
-    title: "Wash Your Face",
-    emoji: "🫧",
-    seconds: 3 * 60
-  },
-  {
-    id: 6,
-    title: "Apply Face Cream",
-    emoji: "🧴",
-    seconds: 3 * 60
-  },
-  {
-    id: 7,
-    title: "Apply Body Lotion",
-    emoji: "🌷",
-    seconds: 3 * 60
-  }
+  { id: 1, title: "Take a Shower", emoji: "🛁", seconds: 900 },
+  { id: 2, title: "Brush Your Teeth", emoji: "🪥", seconds: 300 },
+  { id: 3, title: "Dry Your Hair", emoji: "💨", seconds: 180 },
+  { id: 4, title: "Hair Care", emoji: "🧖", seconds: 300 },
+  { id: 5, title: "Wash Your Face", emoji: "🫧", seconds: 180 },
+  { id: 6, title: "Apply Face Cream", emoji: "🧴", seconds: 180 },
+  { id: 7, title: "Apply Body Lotion", emoji: "🌷", seconds: 180 }
 ];
 
 const STORAGE_KEY = "praewphraoDailyQuest_v3";
+const RESET_MARKER = "praewphrao_initial_reset_2026_12";
 
-let data = loadData();
-let selectedMission = null;
-let remainingSeconds = 0;
-let timerInterval = null;
-let timerFinished = false;
-
-function defaultData() {
-  return {
-    completed: [],
-    xp: 0,
-    streak: 0,
-    lastCompletedDate: null,
-    journeyDay: 1
-  };
-}
-
-function loadData() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? {
-      ...defaultData(),
-      ...JSON.parse(saved)
-    } : defaultData();
-  } catch (error) {
-    return defaultData();
-  }
-}
-
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
+/* ==================================
+   DATE FUNCTIONS
+================================== */
 
 function getToday() {
   const now = new Date();
+
   return [
     now.getFullYear(),
     String(now.getMonth() + 1).padStart(2, "0"),
@@ -573,6 +534,7 @@ function getToday() {
 function getYesterday() {
   const date = new Date();
   date.setDate(date.getDate() - 1);
+
   return [
     date.getFullYear(),
     String(date.getMonth() + 1).padStart(2, "0"),
@@ -580,8 +542,122 @@ function getYesterday() {
   ].join("-");
 }
 
+function dateDifference(start, end) {
+  const first = new Date(start + "T00:00:00Z");
+  const last = new Date(end + "T00:00:00Z");
+
+  return Math.max(
+    0,
+    Math.floor((last - first) / 86400000)
+  );
+}
+
+/* ==================================
+   DATA STORAGE
+================================== */
+
+function defaultData() {
+  return {
+    completed: [],
+    xp: 0,
+    streak: 0,
+    lastCompletedDate: null,
+    currentDate: getToday(),
+    startDate: getToday()
+  };
+}
+
+function saveData() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(data)
+  );
+}
+
+function loadData() {
+  let savedData;
+
+  // Reset old testing data ONCE after installing this version.
+  if (!localStorage.getItem(RESET_MARKER)) {
+    localStorage.removeItem(STORAGE_KEY);
+
+    const freshData = defaultData();
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(freshData)
+    );
+
+    localStorage.setItem(RESET_MARKER, "done");
+
+    return freshData;
+  }
+
+  try {
+    savedData = JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    );
+  } catch (error) {
+    savedData = null;
+  }
+
+  if (!savedData || typeof savedData !== "object") {
+    savedData = defaultData();
+  }
+
+  const freshData = {
+    ...defaultData(),
+    ...savedData
+  };
+
+  if (!Array.isArray(freshData.completed)) {
+    freshData.completed = [];
+  }
+
+  return freshData;
+}
+
+let data = loadData();
+
+/* ==================================
+   DAILY RESET
+================================== */
+
+function checkNewDay() {
+  const today = getToday();
+
+  if (data.currentDate !== today) {
+    // If a full day was missed, reset the streak.
+    if (
+      data.lastCompletedDate &&
+      data.lastCompletedDate !== getYesterday()
+    ) {
+      data.streak = 0;
+    }
+
+    // Clear today's missions only.
+    data.completed = [];
+    data.currentDate = today;
+
+    saveData();
+  }
+}
+
+/* ==================================
+   GAME STATE
+================================== */
+
+let selectedMission = null;
+let remainingSeconds = 0;
+let timerInterval = null;
+let timerFinished = false;
+
 function getLevel() {
   return Math.floor(data.xp / 50) + 1;
+}
+
+function getJourneyDay() {
+  return dateDifference(data.startDate, getToday()) + 1;
 }
 
 function formatTime(seconds) {
@@ -592,6 +668,10 @@ function formatTime(seconds) {
          String(secs).padStart(2, "0");
 }
 
+/* ==================================
+   SCREEN CONTROL
+================================== */
+
 function showScreen(screenId) {
   document.getElementById("dashboard").classList.add("hidden");
   document.getElementById("readyScreen").classList.add("hidden");
@@ -601,7 +681,13 @@ function showScreen(screenId) {
   document.getElementById(screenId).classList.remove("hidden");
 }
 
+/* ==================================
+   DASHBOARD RENDER
+================================== */
+
 function render() {
+  checkNewDay();
+
   const grid = document.getElementById("missionGrid");
   grid.replaceChildren();
 
@@ -610,6 +696,7 @@ function render() {
   document.getElementById("levelValue").textContent = getLevel();
   document.getElementById("xpValue").textContent = data.xp;
   document.getElementById("streakValue").textContent = data.streak;
+
   document.getElementById("progressText").textContent =
     completedCount + " / 7";
 
@@ -617,12 +704,17 @@ function render() {
     (completedCount / 7 * 100) + "%";
 
   document.getElementById("journeyDay").textContent =
-    data.journeyDay;
+    getJourneyDay();
+
+  document.getElementById("startDateText").textContent =
+    data.startDate;
 
   missions.forEach((mission, index) => {
     const isCompleted = data.completed.includes(mission.id);
+
     const isUnlocked =
-      isCompleted || index === 0 ||
+      isCompleted ||
+      index === 0 ||
       data.completed.includes(missions[index - 1].id);
 
     const card = document.createElement("button");
@@ -657,6 +749,10 @@ function render() {
   });
 }
 
+/* ==================================
+   OPEN MISSION
+================================== */
+
 function openMission(id) {
   selectedMission = missions.find(m => m.id === id);
 
@@ -678,6 +774,10 @@ function openMission(id) {
 
   showScreen("readyScreen");
 }
+
+/* ==================================
+   TIMER
+================================== */
 
 function startMissionScreen() {
   if (!selectedMission) return;
@@ -750,10 +850,17 @@ function finishTimer() {
 
 function skipTime() {
   if (timerFinished) return;
+
   finishTimer();
 }
 
+/* ==================================
+   COMPLETE MISSION
+================================== */
+
 function completeMission() {
+  checkNewDay();
+
   if (!timerFinished || !selectedMission) return;
 
   if (data.completed.includes(selectedMission.id)) return;
@@ -761,18 +868,17 @@ function completeMission() {
   data.completed.push(selectedMission.id);
   data.xp += 5;
 
+  // Update streak after all seven missions are completed.
   if (data.completed.length === 7) {
     const today = getToday();
-    const yesterday = getYesterday();
 
     if (data.lastCompletedDate !== today) {
       data.streak =
-        data.lastCompletedDate === yesterday
+        data.lastCompletedDate === getYesterday()
           ? data.streak + 1
           : 1;
 
       data.lastCompletedDate = today;
-      data.journeyDay++;
     }
   }
 
@@ -782,6 +888,38 @@ function completeMission() {
   showScreen("completeScreen");
   render();
 }
+
+/* ==================================
+   RESET ALL PROGRESS
+================================== */
+
+function resetAllProgress() {
+  const confirmed = confirm(
+    "Are you sure you want to reset ALL progress?\n\n" +
+    "XP, Level, Streak and completed missions will be erased."
+  );
+
+  if (!confirmed) return;
+
+  stopTimer();
+
+  data = defaultData();
+
+  saveData();
+
+  selectedMission = null;
+  remainingSeconds = 0;
+  timerFinished = false;
+
+  render();
+  showScreen("dashboard");
+
+  alert("All progress has been reset. Your journey starts today! 🌷");
+}
+
+/* ==================================
+   BACK TO DASHBOARD
+================================== */
 
 function goDashboard() {
   stopTimer();
@@ -793,9 +931,25 @@ function goDashboard() {
   render();
 }
 
+/* ==================================
+   INITIALIZE
+================================== */
+
+checkNewDay();
 render();
 showScreen("dashboard");
-</script>
 
+// Check for a new calendar day while the page stays open.
+setInterval(() => {
+  const previousDate = data.currentDate;
+
+  checkNewDay();
+
+  if (previousDate !== data.currentDate) {
+    render();
+  }
+}, 30000);
+
+</script>
 </body>
 </html>
