@@ -15,8 +15,8 @@
   --text: #59434b;
   --muted: #a58c95;
   --white: #ffffff;
-  --green: #86b99b;
-  --shadow: 0 8px 25px rgba(180, 115, 140, .12);
+  --green: #78bd91;
+  --shadow: 0 8px 25px rgba(180,115,140,.12);
 }
 
 * {
@@ -28,7 +28,7 @@ body {
   min-height: 100vh;
   font-family: "Trebuchet MS", Arial, sans-serif;
   color: var(--text);
-  background: linear-gradient(135deg, #fff8f4, #fff0f5);
+  background: linear-gradient(135deg,#fff8f4,#fff0f5);
 }
 
 button {
@@ -39,11 +39,10 @@ button {
 
 button:disabled {
   cursor: not-allowed;
-  opacity: .5;
 }
 
 .app {
-  width: min(100%, 900px);
+  width: min(100%,900px);
   margin: auto;
   padding: 25px 18px 50px;
 }
@@ -105,7 +104,7 @@ header {
 }
 
 .welcome h1 {
-  font-size: clamp(23px, 5vw, 32px);
+  font-size: clamp(23px,5vw,32px);
   margin: 0 0 8px;
   color: var(--dark-pink);
 }
@@ -119,7 +118,7 @@ header {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -173,7 +172,7 @@ header {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #f4b2c7, #d9789b);
+  background: linear-gradient(90deg,#f4b2c7,#d9789b);
   border-radius: 20px;
   transition: width .3s ease;
 }
@@ -189,7 +188,7 @@ header {
 
 .mission-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 13px;
 }
 
@@ -270,8 +269,14 @@ header {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .action-screen {
@@ -339,7 +344,7 @@ header {
 }
 
 .timer {
-  font-size: clamp(55px, 14vw, 78px);
+  font-size: clamp(55px,14vw,78px);
   font-weight: 900;
   letter-spacing: 3px;
   color: var(--dark-pink);
@@ -354,7 +359,7 @@ header {
 
 .timer-buttons {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 9px;
   margin-top: 20px;
 }
@@ -372,14 +377,32 @@ header {
   color: white;
 }
 
+.timer-buttons button:disabled {
+  opacity: .5;
+}
+
 .complete-btn {
-  display: none;
-  margin-top: 15px;
-  background: var(--green);
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 15px;
+  background: #e0e0e0;
+  color: #888;
+  font-weight: bold;
+  cursor: not-allowed;
+  opacity: 1;
+  transition: .2s;
 }
 
 .complete-btn.show {
-  display: block;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+}
+
+.complete-btn.show:hover {
+  background: #5da979;
 }
 
 .back-btn {
@@ -397,15 +420,39 @@ footer {
   padding: 20px 0;
 }
 
-@media (max-width: 420px) {
-  .app { padding: 18px 12px 35px; }
-  .welcome { padding: 21px; }
-  .panel { padding: 17px 13px; }
-  .mission-grid { gap: 8px; }
-  .mission-card { min-height: 135px; padding: 13px 5px; }
-  .mission-card .mission-name { font-size: 11px; }
-  .stats { gap: 8px; }
-  .stat { padding: 13px 5px; }
+@media(max-width:420px) {
+  .app {
+    padding: 18px 12px 35px;
+  }
+
+  .welcome {
+    padding: 21px;
+  }
+
+  .panel {
+    padding: 17px 13px;
+  }
+
+  .mission-grid {
+    gap: 8px;
+  }
+
+  .mission-card {
+    min-height: 135px;
+    padding: 13px 5px;
+  }
+
+  .mission-card .mission-name {
+    font-size: 11px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 13px 5px;
+  }
 }
 </style>
 </head>
@@ -506,17 +553,19 @@ footer {
 
     <div class="timer" id="timerDisplay">15:00</div>
 
-    <div class="timer-hint" id="timerStatus">Ready when you are ♡</div>
+    <div class="timer-hint" id="timerStatus">
+      Ready when you are ♡
+    </div>
 
     <div class="timer-buttons">
       <button id="startPauseBtn" onclick="toggleTimer()">Start</button>
-      <button onclick="resetTimer()">Reset</button>
+      <button id="skipTimeBtn" onclick="skipTime()">Skip Time</button>
       <button onclick="goDashboard()">Exit</button>
     </div>
 
-    <button class="primary-btn complete-btn" id="completeBtn"
-            onclick="completeMission()">
-      Complete Mission ✓
+    <button class="complete-btn" id="completeBtn"
+            disabled onclick="completeMission()">
+      🔒 Complete Mission
     </button>
   </div>
 </section>
@@ -528,9 +577,9 @@ footer {
 </div>
 
 <script>
+
 /* ==================================
-   DAILY CARE QUEST
-   No login / No password
+   MISSION DATA
 ================================== */
 
 const missions = [
@@ -545,11 +594,17 @@ const missions = [
 
 const STORAGE_KEY = "praewphraoDailyQuest_v3";
 
+/* ==================================
+   DATE SYSTEM
+================================== */
+
 function todayKey() {
   const now = new Date();
+
   const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
+  const month = String(now.getMonth() + 1).padStart(2,"0");
+  const day = String(now.getDate()).padStart(2,"0");
+
   return `${year}-${month}-${day}`;
 }
 
@@ -558,11 +613,15 @@ function yesterdayKey() {
   date.setDate(date.getDate() - 1);
 
   const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2,"0");
+  const day = String(date.getDate()).padStart(2,"0");
 
   return `${year}-${month}-${day}`;
 }
+
+/* ==================================
+   SAVE SYSTEM
+================================== */
 
 function loadData() {
   try {
@@ -578,7 +637,7 @@ function loadData() {
       };
     }
   } catch (error) {
-    console.warn("Could not load saved progress.", error);
+    console.warn("Could not load saved progress.",error);
   }
 
   return {
@@ -593,7 +652,7 @@ function loadData() {
 let data = loadData();
 
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
 
 function getTodayCompleted() {
@@ -604,23 +663,38 @@ function isCompleted(id) {
   return getTodayCompleted().includes(id);
 }
 
+/* ==================================
+   UNLOCK SYSTEM
+================================== */
+
 function isUnlocked(index) {
   if (index === 0) return true;
 
   for (let i = 0; i < index; i++) {
-    if (!isCompleted(missions[i].id)) return false;
+    if (!isCompleted(missions[i].id)) {
+      return false;
+    }
   }
 
   return true;
 }
+
+/* ==================================
+   JOURNEY SYSTEM
+================================== */
 
 function getJourneyDay() {
   const start = new Date(data.journeyStart + "T00:00:00");
   const today = new Date(todayKey() + "T00:00:00");
 
   const difference = Math.floor((today - start) / 86400000);
-  return Math.max(1, difference + 1);
+
+  return Math.max(1,difference + 1);
 }
+
+/* ==================================
+   SCREEN SYSTEM
+================================== */
 
 function showScreen(screenId) {
   document.querySelectorAll(".screen").forEach(screen => {
@@ -629,6 +703,10 @@ function showScreen(screenId) {
 
   document.getElementById(screenId).classList.add("active");
 }
+
+/* ==================================
+   DASHBOARD
+================================== */
 
 function render() {
   const completed = getTodayCompleted();
@@ -650,9 +728,10 @@ function render() {
     `${(count / missions.length) * 100}%`;
 
   const grid = document.getElementById("missionGrid");
+
   grid.innerHTML = "";
 
-  missions.forEach((mission, index) => {
+  missions.forEach((mission,index) => {
     const completedMission = isCompleted(mission.id);
     const unlocked = isUnlocked(index);
 
@@ -670,8 +749,11 @@ function render() {
 
     let status = "Available";
 
-    if (completedMission) status = "✓ Completed";
-    else if (!unlocked) status = "🔒 Locked";
+    if (completedMission) {
+      status = "✓ Completed";
+    } else if (!unlocked) {
+      status = "🔒 Locked";
+    }
 
     button.innerHTML = `
       <div class="mission-icon">${mission.icon}</div>
@@ -682,7 +764,7 @@ function render() {
     `;
 
     if (unlocked && !completedMission) {
-      button.addEventListener("click", () => selectMission(index));
+      button.addEventListener("click",() => selectMission(index));
     }
 
     grid.appendChild(button);
@@ -732,24 +814,31 @@ function continueToTimer() {
   document.getElementById("timerMissionName").textContent =
     selectedMission.name;
 
-  document.getElementById("completeBtn").classList.remove("show");
+  const completeBtn = document.getElementById("completeBtn");
+
+  completeBtn.disabled = true;
+  completeBtn.classList.remove("show");
+  completeBtn.textContent = "🔒 Complete Mission";
+
   document.getElementById("startPauseBtn").textContent = "Start";
+  document.getElementById("skipTimeBtn").textContent = "Skip Time";
   document.getElementById("timerStatus").textContent =
     "Ready when you are ♡";
 
   updateTimerDisplay();
+
   showScreen("timerScreen");
 }
 
 /* ==================================
-   TIMER
+   TIMER SYSTEM
 ================================== */
 
 function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
   const secs = seconds % 60;
 
-  return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  return `${String(minutes).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
 }
 
 function updateTimerDisplay() {
@@ -769,18 +858,13 @@ function stopTimer() {
 function toggleTimer() {
   if (timerFinished) return;
 
-  if (timerRunning) {
-    stopTimer();
-
-    document.getElementById("startPauseBtn").textContent = "Resume";
-    document.getElementById("timerStatus").textContent = "Paused ♡";
-    return;
-  }
+  if (timerRunning) return;
 
   timerRunning = true;
 
-  document.getElementById("startPauseBtn").textContent = "Pause";
-  document.getElementById("timerStatus").textContent = "You're doing great!";
+  document.getElementById("startPauseBtn").textContent = "Running";
+  document.getElementById("timerStatus").textContent =
+    "You're doing great! ♡";
 
   timerInterval = setInterval(() => {
     remainingSeconds--;
@@ -790,8 +874,22 @@ function toggleTimer() {
     if (remainingSeconds <= 0) {
       finishTimer();
     }
-  }, 1000);
+  },1000);
 }
+
+/* ==================================
+   SKIP TIME
+================================== */
+
+function skipTime() {
+  if (timerFinished) return;
+
+  finishTimer();
+}
+
+/* ==================================
+   FINISH TIMER
+================================== */
 
 function finishTimer() {
   stopTimer();
@@ -802,11 +900,20 @@ function finishTimer() {
   updateTimerDisplay();
 
   document.getElementById("startPauseBtn").textContent = "Finished";
-  document.getElementById("timerStatus").textContent =
-    "Time is up! Great job! ♡";
 
-  document.getElementById("completeBtn").classList.add("show");
+  document.getElementById("timerStatus").textContent =
+    "Mission time completed! Great job! ♡";
+
+  const completeBtn = document.getElementById("completeBtn");
+
+  completeBtn.disabled = false;
+  completeBtn.classList.add("show");
+  completeBtn.textContent = "✓ Complete Mission";
 }
+
+/* ==================================
+   RESET TIMER
+================================== */
 
 function resetTimer() {
   stopTimer();
@@ -819,10 +926,15 @@ function resetTimer() {
   updateTimerDisplay();
 
   document.getElementById("startPauseBtn").textContent = "Start";
+
   document.getElementById("timerStatus").textContent =
     "Timer has been reset ♡";
 
-  document.getElementById("completeBtn").classList.remove("show");
+  const completeBtn = document.getElementById("completeBtn");
+
+  completeBtn.disabled = true;
+  completeBtn.classList.remove("show");
+  completeBtn.textContent = "🔒 Complete Mission";
 }
 
 /* ==================================
@@ -864,11 +976,16 @@ function completeMission() {
   saveData();
 
   stopTimer();
+
   selectedMission = null;
 
   render();
   showScreen("dashboard");
 }
+
+/* ==================================
+   EXIT
+================================== */
 
 function goDashboard() {
   stopTimer();
@@ -876,18 +993,4 @@ function goDashboard() {
   selectedMission = null;
   timerFinished = false;
 
-  render();
-  showScreen("dashboard");
-}
-
-/* ==================================
-   INITIALIZE
-================================== */
-
-saveData();
-render();
-showScreen("dashboard");
-</script>
-
-</body>
-</html>
+  re
