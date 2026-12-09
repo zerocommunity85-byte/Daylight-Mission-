@@ -1,211 +1,316 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff2f7">
-<title>Daily Care Quest | แพรวพราว</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
-:root{--pink:#e889b0;--pink-dark:#ce6895;--rose:#f8dce8;--cream:#fffaf5;--ink:#594957;--muted:#a78f9f;--lav:#c7b5ec;--line:#f2e5ec}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#fff3f8 0%,#fffaf4 55%,#f8f3ff 100%);color:var(--ink);font-family:'Kanit',sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0}
-.page{max-width:760px;margin:auto;padding:0 16px 42px}
-.hero{position:relative;overflow:hidden;margin:14px auto 18px;border-radius:28px;background:linear-gradient(130deg,#f7c5d9,#f9e3ed 55%,#e9ddfa);padding:25px 20px 22px;text-align:center;box-shadow:0 10px 28px #dba8c32b}
-.hero:before,.hero:after{content:"✿";position:absolute;color:#fff9;font-size:70px;line-height:1}
-.hero:before{left:12px;top:5px;transform:rotate(-18deg)}.hero:after{right:15px;bottom:-9px;transform:rotate(22deg)}
-.cover-label{font-family:'Nunito',sans-serif;font-size:11px;letter-spacing:3px;color:#a45f82;font-weight:800}
-.avatar-wrap{position:relative;width:112px;height:112px;margin:13px auto 8px}
-.avatar{position:relative;z-index:1;width:112px;height:112px;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 5px 18px #b96f963d;background:#fff0f6}
-.avatar-fallback{position:absolute;inset:5px;border-radius:50%;display:grid;place-items:center;background:#fff0f6;color:#d477a0;font-size:37px;pointer-events:none}
-.hero h1{margin:5px 0 0;font-size:27px;color:#a94f7c;font-weight:600}.hero p{margin:2px 0 0;color:#a66d89;font-size:13px}
-.hero .tag{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid #fff9;border-radius:30px;background:#fff7;color:#9d6480;font-size:11px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.stat{background:#fff;border:1px solid #fff;border-radius:18px;padding:13px 7px;text-align:center;box-shadow:0 5px 18px #dca9c51c}
-.stat strong{display:block;color:var(--pink-dark);font:800 22px 'Nunito',sans-serif}.stat span{font-size:11px;color:var(--muted)}
-.level-card,.section-card{background:#fff;border:1px solid #fff;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 7px 22px #dca9c51c}
-.level-card{text-align:center}.level-icon{font-size:34px}.level-name{font-size:19px;color:var(--pink-dark);font-weight:600}.level-sub{font-size:12px;color:var(--muted)}
-.progress-bg{height:9px;border-radius:20px;background:#f8e8ef;overflow:hidden;margin:12px 0 5px}
-.progress{height:100%;width:0;background:linear-gradient(90deg,#f2a9c7,#c5b0ec);border-radius:20px;transition:width .3s}
-.progress-caption{font-size:11px;color:var(--muted)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-.section-head h2{font-size:19px;color:#c96f98;margin:0;font-weight:600}.section-desc{font-size:12px;color:var(--muted);margin:0 0 14px}
-.mission-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.mission-row{grid-column:span 2;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;transition:.2s}
-.mission-row:nth-child(4){grid-column:2 / span 2}
-.mission-row:nth-child(5){grid-column:4 / span 2}
-.mission-row.available{border-color:#f0c9da}.mission-row.completed{background:#fff7fa;border-color:#e9b5cb}.mission-row.locked{opacity:.56;background:#faf8fa}
-.mission-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#fff0f6;display:grid;place-items:center;font-size:23px}
-.mission-copy{flex:1;min-width:0}.mission-copy strong{display:block;font-size:15px}.mission-copy small{display:block;color:var(--muted);font-size:11px}
-.pill{border-radius:30px;padding:7px 13px;background:var(--pink);color:white;font-size:11px;white-space:nowrap}
-.pill:disabled{background:#d8d1d6;color:white;cursor:not-allowed}.mission-row.completed .pill{background:#f6e8ef;color:#b36e8e}
-.gallery-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
-.gallery-item{grid-column:span 2;min-width:0;text-align:left;background:linear-gradient(145deg,#fffafd,#fff5f8);border:1px solid #f3e4eb;border-radius:17px;padding:14px 12px;min-height:135px;display:flex;flex-direction:column;gap:5px;color:var(--ink)}
-.gallery-item:nth-child(4){grid-column:2 / span 2}
-.gallery-item:nth-child(5){grid-column:4 / span 2}
-.gallery-item .g-icon{font-size:25px}.gallery-item strong{font-size:14px;font-weight:500}.gallery-item small{font-size:10px;color:var(--muted);line-height:1.5}
-.gallery-item .last{margin-top:auto;padding-top:7px;border-top:1px solid #f3e7ed;font-size:10px;color:#b16d8d}
-.footer{text-align:center;color:#bd9aab;font-size:11px;padding:16px 0 5px}.hidden{display:none!important}
-/* Timer view */
-.timer-screen{position:fixed;inset:0;z-index:10;background:linear-gradient(155deg,#fff1f7,#fffaf4 60%,#f2edff);overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}
-.timer-panel{width:min(100%,500px);background:#fff;border:1px solid #fff;border-radius:28px;padding:25px 20px;text-align:center;box-shadow:0 15px 45px #c58da92b}
-.back-btn{display:block;margin:0 auto 16px;background:#fff0f6;color:#b96991;border-radius:30px;padding:8px 16px}
-.timer-bubble{width:82px;height:82px;margin:4px auto 12px;border-radius:26px;background:#fff0f6;display:grid;place-items:center;font-size:39px}
-.timer-panel h2{font-size:22px;color:#c96f98;margin:4px 0}.ready-title{font:800 27px 'Nunito',sans-serif;color:#b75f89;margin:13px 0 5px}
-.timer-description{font-size:13px;color:var(--muted);margin:0 0 15px}.countdown{font:800 76px 'Nunito',sans-serif;color:#d779a2;line-height:1.2;margin:12px 0}
-.clock{font:800 clamp(48px,14vw,68px) 'Nunito',sans-serif;color:#c96f98;letter-spacing:2px;margin:18px 0}
-.timer-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
-.action{padding:11px 18px;border-radius:13px;background:var(--pink);color:white;font-size:13px}.action.alt{background:var(--lav)}.action.soft{background:#fff0f6;color:#bd6b92}.action.done{background:#91c9ad}
-.timer-note{font-size:11px;color:var(--muted);margin-top:17px;line-height:1.7}.complete-msg{font-size:13px;color:#9b7890;margin:12px 0}
-@media(max-width:420px){.mission-list{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-row{grid-column:auto;gap:8px;padding:10px}.mission-row:nth-child(4),.mission-row:nth-child(5){grid-column:auto}.mission-icon{width:38px;height:38px;flex-basis:38px}.pill{padding:7px 9px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-item{grid-column:auto}.gallery-item:nth-child(4),.gallery-item:nth-child(5){grid-column:auto}}
-.music-card{background:#fff;border:1px solid #fff;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 7px 22px #dca9c51c}
-.music-title{font-size:19px;color:#c96f98;margin:0;font-weight:600}
-.music-desc{font-size:12px;color:var(--muted);margin:5px 0 13px}
-.music-input-row{display:flex;gap:8px;flex-wrap:wrap}
-.music-input{flex:1;min-width:0;border:1px solid #f0dce6;border-radius:13px;padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);background:#fffafd;outline:none}
-.music-input:focus{border-color:#e889b0;box-shadow:0 0 0 3px #e889b022}
-.music-load{border-radius:13px;padding:10px 15px;background:var(--pink);color:white;font-size:12px}
-.music-status{font-size:11px;color:var(--muted);margin:9px 0 0;min-height:18px}
-.music-frame-wrap{margin-top:12px;border-radius:15px;overflow:hidden;background:#fff0f6;aspect-ratio:16/9}
-.music-frame-wrap iframe{width:100%;height:100%;border:0;display:block}
-.music-audio{width:100%;margin-top:12px}
-.music-empty{padding:19px 12px;text-align:center;color:#b78ba0;font-size:13px;background:#fff7fa;border:1px dashed #edcfdd;border-radius:15px;margin-top:12px}
-
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff5f9" />
+  <title>Daily Care Quest ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:#e99abb; --pink-dark:#ca7098; --pink-soft:#fdeaf2;
+      --pink-pale:#fff5f9; --cream:#fffaf2; --ink:#5d4b55;
+      --muted:#a58d99; --white:#fff; --line:#f4dce7;
+      --shadow:0 12px 32px rgba(190,119,151,.12);
+      --radius:24px;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      background:radial-gradient(circle at 10% 0%,#ffeaf2 0,transparent 32%),
+                 radial-gradient(circle at 95% 20%,#fff0dc 0,transparent 28%),var(--pink-pale);
+      font-family:'Mali',cursive; transition:background .25s;
+    }
+    body.en { font-family:'Nunito',sans-serif; }
+    button { font:inherit; cursor:pointer; }
+    .shell { width:min(1040px,calc(100% - 30px)); margin:0 auto; padding:22px 0 50px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:18px; position:relative; }
+    .brand { font-weight:700; color:var(--pink-dark); font-size:clamp(20px,4vw,27px); letter-spacing:-.5px; }
+    .menu-wrap { position:relative; z-index:10; }
+    .menu-button {
+      width:44px;height:44px;border:1px solid var(--line);border-radius:15px;
+      background:rgba(255,255,255,.9);color:var(--pink-dark);font-size:22px;
+      display:grid;place-items:center;box-shadow:0 5px 15px rgba(190,119,151,.1);
+      transition:transform .2s,background .2s;
+    }
+    .menu-button:hover { transform:translateY(-2px);background:#fff; }
+    .language-menu {
+      position:absolute;right:0;top:52px;width:176px;padding:8px;
+      background:#fff;border:1px solid var(--line);border-radius:17px;
+      box-shadow:var(--shadow);display:none;animation:pop .16s ease-out;
+    }
+    .language-menu.open { display:block; }
+    @keyframes pop { from{opacity:0;transform:translateY(-5px) scale(.98)} to{opacity:1;transform:none} }
+    .lang-option {
+      display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;
+      border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:left;
+      font-weight:700;font-size:14px;
+    }
+    .lang-option:hover,.lang-option.active { background:var(--pink-soft);color:var(--pink-dark); }
+    .hero {
+      background:rgba(255,255,255,.88);border:1px solid #f7e3eb;border-radius:30px;
+      padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);display:grid;
+      grid-template-columns:100px 1fr;gap:20px;align-items:center;margin-bottom:18px;
+    }
+    .avatar {
+      width:100px;height:100px;border-radius:28px;object-fit:cover;
+      background:var(--pink-soft);border:4px solid #fff;box-shadow:0 5px 18px rgba(190,119,151,.16);
+    }
+    .avatar-fallback { display:grid;place-items:center;font-size:42px; }
+    h1 { margin:0 0 5px;font-size:clamp(23px,4vw,32px);color:#bd6f93;line-height:1.25; }
+    .subtitle { margin:0;color:var(--muted);font-size:14px; }
+    .stats { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px; }
+    .stat { background:#fff8fb;border:1px solid #f8e6ed;border-radius:17px;padding:12px;text-align:center; }
+    .stat .value { font-size:20px;font-weight:800;color:var(--pink-dark);display:block; }
+    .stat .label { font-size:11px;color:var(--muted);display:block;margin-top:2px; }
+    .panel { background:rgba(255,255,255,.9);border:1px solid #f7e3eb;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px; }
+    .section-head { display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px; }
+    h2 { margin:0;color:#bd6f93;font-size:20px; }
+    .hint { color:var(--muted);font-size:12px; }
+    .level-line { height:12px;background:#f8e9ef;border-radius:99px;overflow:hidden;margin:12px 0 7px; }
+    .level-fill { height:100%;width:0;background:linear-gradient(90deg,#f4b5ce,#d987ad);border-radius:99px;transition:width .35s; }
+    .level-meta { display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted); }
+    .mission-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+    .mission {
+      border:1px solid var(--line);border-radius:19px;padding:15px;background:#fff;
+      display:flex;align-items:center;gap:12px;min-width:0;transition:transform .18s,box-shadow .18s;
+    }
+    .mission:not(.locked):hover { transform:translateY(-2px);box-shadow:0 8px 18px rgba(190,119,151,.1); }
+    .mission.locked { opacity:.53;background:#fffafd; }
+    .mission.done { background:#fff7fa;border-color:#efc7d8; }
+    .mission-icon { flex:0 0 44px;width:44px;height:44px;border-radius:15px;background:#fff0f6;display:grid;place-items:center;font-size:23px; }
+    .mission-copy { flex:1;min-width:0; }
+    .mission-name { font-weight:700;font-size:14px; }
+    .mission-status { color:var(--muted);font-size:11px;margin-top:3px; }
+    .mission-action { border:0;border-radius:12px;padding:8px 11px;background:var(--pink-soft);color:var(--pink-dark);font-weight:700;font-size:12px;white-space:nowrap; }
+    .mission-action:disabled { cursor:not-allowed;background:#f5f0f2;color:#b7a9af; }
+    .timer-box { margin-top:16px;background:var(--cream);border:1px dashed #f0d8c4;border-radius:19px;padding:17px;text-align:center; }
+    .timer-title { font-weight:700;color:#b77d8f;font-size:14px; }
+    .timer-number { font-family:'Nunito',sans-serif;font-size:38px;font-weight:900;color:var(--pink-dark);margin:4px 0; }
+    .timer-controls { display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px; }
+    .btn { border:0;border-radius:13px;padding:10px 16px;font-weight:700;font-size:13px; }
+    .btn-primary { background:linear-gradient(135deg,#efa9c5,#d982a8);color:#fff;box-shadow:0 5px 12px rgba(210,126,164,.2); }
+    .btn-light { background:#fff;border:1px solid var(--line);color:var(--pink-dark); }
+    .btn:disabled { opacity:.45;cursor:not-allowed; }
+    .gallery { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px; }
+    .gallery-card { background:#fff9fc;border:1px solid var(--line);border-radius:16px;padding:13px; }
+    .gallery-top { display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px; }
+    .gallery-time { color:var(--muted);font-size:11px;margin-top:7px;line-height:1.5; }
+    .empty { color:var(--muted);font-size:13px;text-align:center;padding:20px;grid-column:1/-1; }
+    .footer { text-align:center;color:#c49bab;font-size:12px;padding:5px 0 0; }
+    .toast { position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#6b5360;color:#fff;padding:11px 17px;border-radius:14px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:var(--shadow); }
+    .toast.show { opacity:1;transform:translate(-50%,0); }
+    @media(max-width:650px) {
+      .hero { grid-template-columns:76px 1fr;gap:14px;padding:18px; }
+      .avatar { width:76px;height:76px;border-radius:22px; }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .mission-list { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { padding:17px; }
+    }
+    @media(max-width:390px) {
+      .mission { flex-wrap:wrap; }
+      .mission-action { margin-left:56px; }
+      .gallery { grid-template-columns:1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="page" id="home">
-<header class="hero">
-<div class="cover-label">A LITTLE WORLD MADE FOR YOU</div>
-<div class="avatar-wrap">
-<div class="avatar-fallback">🌷</div>
-<img class="avatar" src="received_984303241048374.jpeg" alt="รูปโปรไฟล์แพรวพราว" onerror="this.style.opacity='0'">
-</div>
-<h1>แพรวพราว 🌸</h1><p>Daily Care Quest · Your lovely little missions</p>
-<div class="tag">♡ PLAYER PROFILE ♡</div>
-</header>
-<div class="stats">
-<div class="stat"><strong id="xp">0</strong><span>✨ TOTAL XP</span></div>
-<div class="stat"><strong id="day">1</strong><span>📅 DAY JOURNEY</span></div>
-<div class="stat"><strong id="streak">0</strong><span>🔥 DAILY STREAK</span></div>
-</div>
-<section class="level-card">
-<div class="level-icon" id="levelIcon">🌱</div><div class="level-name" id="levelName">Little Seedling</div>
-<div class="level-sub" id="levelSub">Level 1 · ต้นกล้าตัวน้อย</div>
-<div class="progress-bg"><div class="progress" id="levelProgress"></div></div><div class="progress-caption" id="levelCaption">0 / 60 XP to next level</div>
-</section>
-<section class="section-card">
-<div class="section-head"><h2>🌷 Today's Missions</h2><span class="progress-caption" id="missionCount">0 / 5</span></div>
-<p class="section-desc">แตะภารกิจที่ปลดล็อกแล้ว เพื่อเข้าสู่หน้าจับเวลา</p>
-<div class="mission-list" id="missionList"></div>
-<div class="progress-bg"><div class="progress" id="dailyProgress"></div></div>
-<div class="progress-caption" style="text-align:center" id="dailyCaption">เริ่มต้นภารกิจแรกกันเลย!</div>
-</section>
-<section class="section-card">
-<div class="section-head"><h2>🎀 Reward Gallery</h2><span class="progress-caption">MISSION COLLECTION</span></div>
-<p class="section-desc">รวมภารกิจทั้งหมด พร้อมบันทึกเวลาที่ทำล่าสุด</p>
-<div class="gallery-grid" id="gallery"></div>
-</section>
-<section class="music-card">
-  <div class="section-head"><h2 class="music-title">🎵 Daily Music Player</h2><span class="progress-caption">MUSIC TIME ♡</span></div>
-  <p class="music-desc">วางลิงก์ YouTube หรือ URL ไฟล์เสียง MP3 แล้วกด LOAD MUSIC</p>
-  <div class="music-input-row">
-    <input class="music-input" id="musicUrl" type="url" placeholder="วางลิงก์ YouTube หรือ MP3 ที่นี่" aria-label="ลิงก์เพลง">
-    <button class="music-load" type="button" onclick="loadMusic()">LOAD MUSIC</button>
-  </div>
-  <div class="music-status" id="musicStatus" aria-live="polite">ยังไม่ได้เลือกเพลง</div>
-  <div class="music-empty" id="musicEmpty">🌷 เพิ่มเพลงโปรดของแพรวพราวได้ที่นี่</div>
-  <div class="music-frame-wrap hidden" id="youtubeWrap"><iframe id="youtubePlayer" title="YouTube music player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-  <audio class="music-audio hidden" id="mp3Player" controls preload="none"></audio>
-</section>
-<footer class="footer">Made with care for Praewphrao ♡<br>DAILY CARE QUEST</footer>
-</div>
-<div class="timer-screen hidden" id="timerScreen">
-<div class="timer-panel">
-<button class="back-btn" onclick="goHome()">← BACK TO MISSIONS</button>
-<div class="timer-bubble" id="timerIcon">🛁</div><h2 id="timerMissionName">อาบน้ำ</h2>
-<div id="readyArea"><div class="ready-title">Are you ready?</div><p class="timer-description">เตรียมตัวให้พร้อม แล้วเริ่มภารกิจเล็ก ๆ ของวันนี้กันเลย</p><button class="action" onclick="beginCountdown()">I'M READY ♡</button></div>
-<div id="countdownArea" class="hidden"><div class="countdown" id="countdownNumber">3</div><p class="timer-description">Get ready...</p></div>
-<div id="runningArea" class="hidden"><div class="clock" id="clock">15:00</div><div class="timer-buttons"><button class="action alt" id="pauseButton" onclick="pauseTimer()">PAUSE</button><button class="action" onclick="resumeTimer()">RESUME</button><button class="action soft" onclick="resetTimer()">RESET</button></div><p class="timer-note">หยุดพัก เดินต่อ หรือเริ่มเวลาใหม่ได้ตามต้องการ</p></div>
-<div id="finishedArea" class="hidden"><div class="ready-title">Time is up! ✨</div><p class="timer-description">หมดเวลาแล้ว แต่ยังสามารถทำต่อได้ตามสบาย</p><button class="action alt" onclick="resetTimer()">RESET TIMER</button></div>
-<div id="claimArea" class="hidden"><p class="complete-msg">ทำภารกิจเสร็จแล้วใช่ไหม?</p><button class="action done" onclick="completeCurrentMission()">เสร็จแล้ว! รับ XP ♡</button></div>
-<p class="timer-note">เวลานี้เป็นเพียงตัวช่วยเตือน ไม่จำเป็นต้องรีบทำให้ทันเวลา</p>
-</div></div>
-<script>
-const DEFAULT_MISSIONS=[
-{name:"อาบน้ำ",icon:"🛁",minutes:15,xp:5},
-{name:"แปรงฟัน",icon:"🪥",minutes:3,xp:5},
-{name:"ล้างหน้า",icon:"🫧",minutes:3,xp:5},
-{name:"ทาครีมหน้า",icon:"🧴",minutes:3,xp:5},
-{name:"ทาครีมตัว",icon:"🌷",minutes:5,xp:5}
-];
-const LEVELS=[[0,"Little Seedling","ต้นกล้าตัวน้อย","🌱"],[60,"Sweet Bunny","กระต่ายน้อย","🐰"],[150,"Lovely Daisy","ดอกเดซี่แสนหวาน","🌼"],[270,"Pink Princess","เจ้าหญิงสีชมพู","👑"],[420,"Angel Bloom","นางฟ้าดอกไม้","🪽"],[600,"Dreamy Star","ดวงดาวแห่งความฝัน","⭐"],[840,"Cotton Cloud","ก้อนเมฆแสนนุ่ม","☁️"],[1110,"Lovely Guardian","ผู้พิทักษ์ความน่ารัก","🧸"],[1410,"Moonlight Fairy","ภูติน้อยแห่งแสงจันทร์","🌙"],[1800,"Eternal Blossom","ดอกไม้ที่เบ่งบานตลอดไป","🌷"]];
-const STORAGE_KEY="praewphraoDailyQuest_v3";
-let savedData=null;
-try{savedData=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null")}catch(e){savedData=null}
-let data=(savedData&&typeof savedData==="object"&&!Array.isArray(savedData))?savedData:{};
-function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-const validDateKey=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v+"T12:00:00").getTime());
-data.xp=Number.isFinite(Number(data.xp))?Math.max(0,Number(data.xp)):0;
-data.startDate=validDateKey(data.startDate)?data.startDate:todayKey();
-data.missions=Array.isArray(data.missions)&&data.missions.length===5?data.missions.map((m,i)=>({...DEFAULT_MISSIONS[i],...(m&&typeof m==="object"?m:{})})):DEFAULT_MISSIONS.map(m=>({...m}));
-if(!data.daily||typeof data.daily!=="object"||Array.isArray(data.daily))data.daily={};
-for(const [key,raw] of Object.entries(data.daily)){
-  const rec=Array.isArray(raw)?{done:raw,times:[]}:raw&&typeof raw==="object"?raw:{};
-  rec.done=Array.isArray(rec.done)?rec.done.slice(0,5).map(Boolean):[];
-  rec.times=Array.isArray(rec.times)?rec.times.slice(0,5):[];
-  data.daily[key]=rec;
-}
-if(!data.timer||typeof data.timer!=="object"||!Number.isInteger(data.timer.index)||data.timer.index<0||data.timer.index>4||!['ready','countdown','running','paused','finished'].includes(data.timer.phase))data.timer=null;
-let tick=null;
-function getYouTubeId(value){
-  try{
-    const u=new URL(value);
-    if(u.hostname==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||null;
-    if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(u.hostname)){
-      if(u.pathname==='/watch')return u.searchParams.get('v');
-      const m=u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/);return m?m[2]:null;
-    }
-  }catch(e){}
-  return null;
-}
-function loadMusic(){
-  const field=document.getElementById('musicUrl'),value=field.value.trim();
-  const status=document.getElementById('musicStatus'),empty=document.getElementById('musicEmpty');
-  const yt=document.getElementById('youtubeWrap'),frame=document.getElementById('youtubePlayer'),audio=document.getElementById('mp3Player');
-  if(!value){status.textContent='กรุณาวางลิงก์เพลงก่อนนะ ♡';return;}
-  const id=getYouTubeId(value);
-  audio.pause();audio.removeAttribute('src');audio.load();audio.classList.add('hidden');
-  frame.src='about:blank';yt.classList.add('hidden');empty.classList.add('hidden');
-  if(id&&/^[A-Za-z0-9_-]{11}$/.test(id)){
-    frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0';
-    yt.classList.remove('hidden');status.textContent='พร้อมเล่นเพลงจาก YouTube — กดปุ่มเล่นบนเครื่องเล่นได้เลย 🎶';
-    return;
-  }
-  let parsed;try{parsed=new URL(value)}catch(e){status.textContent='ลิงก์ไม่ถูกต้อง ลองใช้ลิงก์ YouTube หรือไฟล์ MP3 ที่ลงท้ายด้วย .mp3';empty.classList.remove('hidden');return;}
-  if(parsed.protocol!=='https:'&&parsed.protocol!=='http:'){status.textContent='รองรับเฉพาะลิงก์เว็บที่ปลอดภัยหรือ HTTP';empty.classList.remove('hidden');return;}
-  if(/\.mp3($|[?#])/i.test(parsed.pathname+parsed.search+parsed.hash)){
-    audio.src=parsed.href;audio.classList.remove('hidden');audio.load();status.textContent='โหลดลิงก์ MP3 แล้ว กดเล่นเพื่อเริ่มฟัง ♡';
-  }else{
-    status.textContent='ลิงก์นี้ไม่ใช่ YouTube หรือไฟล์ MP3 ที่ตรวจพบ';empty.classList.remove('hidden');
-  }
-}
-document.getElementById('musicUrl').addEventListener('keydown',e=>{if(e.key==='Enter')loadMusic()});
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">Daily Care Quest <span aria-hidden="true">♡</span></div>
+      <div class="menu-wrap">
+        <button class="menu-button" id="menuButton" aria-label="Open language menu" aria-expanded="false">☰</button>
+        <div class="language-menu" id="languageMenu" role="menu">
+          <button class="lang-option" data-lang="th" role="menuitem"><span>🇹🇭</span><span>ภาษาไทย</span></button>
+          <button class="lang-option" data-lang="en" role="menuitem"><span>🇬🇧</span><span>English</span></button>
+        </div>
+      </div>
+    </header>
 
-function dateKeyOffset(key,offset){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+offset);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){console.warn("Could not save Daily Care Quest data",e)}}
-function todayRecord(){const k=todayKey();let r=data.daily[k];if(Array.isArray(r))r={done:r,times:[]};if(!r||typeof r!=="object")r={done:[],times:[]};if(!Array.isArray(r.done))r.done=[];if(!Array.isArray(r.times))r.times=[];data.daily[k]=r;return r}
-function done(i){return todayRecord().done[i]===true}
-function countDone(){return data.missions.reduce((n,m,i)=>n+(done(i)?1:0),0)}
-function unlocked(i){return i===0||done(i-1)}
-function dayJourney(){const a=new Date(data.startDate+"T12:00:00"),b=new Date(todayKey()+"T12:00:00");return Math.max(1,Math.floor((b-a)/86400000)+1)}
-function streak(){let n=0,k=todayKey();while(n<500){const r=data.daily[k];if(!r||!Array.isArray(r.done)||r.done.length<5||!r.done.slice(0,5).every(Boolean))break;n++;k=dateKeyOffset(k,-1)}return n}
-function levelIndex(){let n=0;LEVELS.forEach((l,i)=>{if(data.xp>=l[0])n=i});return n}
-function formatDateTime(iso){if(!iso)return"ยังไม่เคยทำ";const d=new Date(iso);if(isNaN(d.getTime()))return"ยังไม่เคยทำ";return d.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})}
-function lastDone(i){let latest=null;Object.values(data.daily).forEach(raw=>{const rec=Array.isArray(raw)?{times:[]}:raw;if(!rec||!Array.isArray(rec.times))return;const t=rec.times[i];if(t&&!isNaN(new Date(t).getTime())&&(!latest||new Date(t)>new Date(latest)))latest=t});return latest}
-function render(){
-document.getElementById("xp").textContent=data.xp;document.getElementById("day").textContent=dayJourney();document.getElementById("streak").textContent=streak();
-const li=levelIndex(),l=LEVELS[li],next=LEVELS[li+1];document.getElementById("levelIcon").textContent=l[3];document.getElementById("levelName").textContent=l[1];document.getElementById("levelSub").textContent="Level "+(li+1)+" · "+l[2];document.getElementById("levelProgress").style.width=next?Math.min(100,(data.xp-l[0])/(next[0]-l[0])*100)+"%":"100%";document.getElementById("levelCaption").textContent=next?data.xp+" / "+next[0]+" XP to next level":"MAX LEVEL ✨";
-const list=document.getElementById("missionList");list.innerHTML="";
-data.missions.forEach((m,i)=>{const isDone=done(i),isOpen=unlocked(i);const row=document.createElement("div");row.className="mission-row "+(isDone?"completed":isOpen?"available":"locked");const icon=document.createElement("div");icon.className="mission-icon";icon.textContent=isDone?"✓":isOpen?m.icon:"🔒";const copy=document.createElement("div");copy.className="mission-copy";const title=document.createElement("strong");title.textContent=m.name;const sub=document.createElement("small");sub.textContent=m.minutes+" นาที · "+m.xp+" XP";copy.append(title,sub);const btn=document.createElement("button");btn.className="pill";btn.textContent=isDone?"COMPLETED":isOpen?"OPEN":"LOCKED";btn.disabled=!isOpen||isDone;if(isOpen&&!isDone)btn.onclick=()=>openMis
+    <section class="hero">
+      <img class="avatar" id="avatar" src="received_984303241048374.jpeg" alt="Praewphrao profile"
+           onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='grid'">
+      <div class="avatar avatar-fallback" id="avatarFallback" style="display:none">🌷</div>
+      <div>
+        <h1 data-i18n="welcome">สวัสดี แพรวพราว ♡</h1>
+        <p class="subtitle" data-i18n="subtitle">ภารกิจเล็ก ๆ เพื่อดูแลตัวเองในทุกวัน</p>
+        <div class="stats">
+          <div class="stat"><span class="value" id="xpValue">0</span><span class="label" data-i18n="totalXp">คะแนน XP</span></div>
+          <div class="stat"><span class="value" id="levelValue">1</span><span class="label" data-i18n="level">เลเวล</span></div>
+          <div class="stat"><span class="value" id="dayValue">1</span><span class="label" data-i18n="journey">วันที่เดินทาง</span></div>
+          <div class="stat"><span class="value" id="streakValue">0</span><span class="label" data-i18n="streak">สตรีค (วัน)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 data-i18n="levelProgress">🌸 ความก้าวหน้าของเลเวล</h2>
+        <span class="hint" id="levelName">Little Seedling 🌱</span>
+      </div>
+      <div class="level-line"><div class="level-fill" id="levelFill"></div></div>
+      <div class="level-meta"><span id="levelXp">0 XP</span><span id="nextLevelXp">60 XP</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 data-i18n="dailyMissions">🧸 ภารกิจประจำวัน</h2>
+        <span class="hint" id="missionCount">0 / 7</span>
+      </div>
+      <div class="mission-list" id="missionList"></div>
+      <div class="timer-box">
+        <div class="timer-title" data-i18n="timerTitle">⏳ ตัวจับเวลาภารกิจ</div>
+        <div class="hint" id="timerMission" data-i18n="chooseMission">เลือกภารกิจที่ปลดล็อกเพื่อเริ่มต้น</div>
+        <div class="timer-number" id="timerDisplay">00:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="startTimer" disabled data-i18n="start">เริ่มจับเวลา</button>
+          <button class="btn btn-light" id="pauseTimer" disabled data-i18n="pause">พัก</button>
+          <button class="btn btn-light" id="resetTimer" disabled data-i18n="reset">เริ่มใหม่</button>
+          <button class="btn btn-primary" id="claimXp" disabled data-i18n="claim">เสร็จแล้ว! รับ XP ♡</button>
+        </div>
+        <p class="hint" id="timerNote" data-i18n="timerNote">เมื่อเวลาหมดแล้ว กดรับ XP เพื่อบันทึกภารกิจ</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 data-i18n="rewardGallery">🎀 คลังความสำเร็จ</h2>
+        <span class="hint" data-i18n="galleryHint">เวลาที่ทำสำเร็จล่าสุด</span>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <div class="footer" data-i18n="footer">ทำทีละนิดก็เก่งมากแล้วนะ ♡</div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'praewphraoDailyQuest_v3';
+  const LANG_KEY = 'praewphraoQuestLanguage';
+  const missions = [
+    { id:'bath', icon:'🛁', th:'อาบน้ำ', en:'Take a shower', seconds:600 },
+    { id:'teeth', icon:'🪥', th:'แปรงฟัน', en:'Brush your teeth', seconds:180 },
+    { id:'dry', icon:'💨', th:'เป่าผม', en:'Dry your hair', seconds:300 },
+    { id:'hair', icon:'🧖', th:'บำรุงผม', en:'Care for your hair', seconds:180 },
+    { id:'facewash', icon:'🫧', th:'ล้างหน้า', en:'Wash your face', seconds:120 },
+    { id:'facecream', icon:'🧴', th:'ทาครีมหน้า', en:'Apply face cream', seconds:60 },
+    { id:'bodycream', icon:'🌷', th:'ทาครีมตัว', en:'Apply body lotion', seconds:120 }
+  ];
+  const levels = [
+    {xp:0,th:'ต้นกล้าตัวน้อย 🌱',en:'Little Seedling 🌱'},
+    {xp:60,th:'กระต่ายแสนหวาน 🐰',en:'Sweet Bunny 🐰'},
+    {xp:150,th:'เดซี่แสนสวย 🌼',en:'Lovely Daisy 🌼'},
+    {xp:270,th:'เจ้าหญิงสีชมพู 👑',en:'Pink Princess 👑'},
+    {xp:420,th:'ดอกไม้นางฟ้า 🪽',en:'Angel Bloom 🪽'},
+    {xp:600,th:'ดาวแห่งความฝัน ⭐',en:'Dreamy Star ⭐'},
+    {xp:840,th:'ปุยเมฆแสนนุ่ม ☁️',en:'Cotton Cloud ☁️'},
+    {xp:1110,th:'ผู้พิทักษ์แสนหวาน 🧸',en:'Lovely Guardian 🧸'},
+    {xp:1410,th:'ภูตแห่งแสงจันทร์ 🌙',en:'Moonlight Fairy 🌙'},
+    {xp:1800,th:'ดอกไม้นิรันดร์ 🌷',en:'Eternal Blossom 🌷'}
+  ];
+  const words = {
+    th:{welcome:'สวัสดี แพรวพราว ♡',subtitle:'ภารกิจเล็ก ๆ เพื่อดูแลตัวเองในทุกวัน',totalXp:'คะแนน XP',level:'เลเวล',journey:'วันที่เดินทาง',streak:'สตรีค (วัน)',levelProgress:'🌸 ความก้าวหน้าของเลเวล',dailyMissions:'🧸 ภารกิจประจำวัน',timerTitle:'⏳ ตัวจับเวลาภารกิจ',chooseMission:'เลือกภารกิจที่ปลดล็อกเพื่อเริ่มต้น',start:'เริ่มจับเวลา',pause:'พัก',resume:'ทำต่อ',reset:'เริ่มใหม่',claim:'เสร็จแล้ว! รับ XP ♡',timerNote:'เมื่อเวลาหมดแล้ว กดรับ XP เพื่อบันทึกภารกิจ',rewardGallery:'🎀 คลังความสำเร็จ',galleryHint:'เวลาที่ทำสำเร็จล่าสุด',footer:'ทำทีละนิดก็เก่งมากแล้วนะ ♡',locked:'🔒 ทำภารกิจก่อนหน้าให้สำเร็จ',done:'สำเร็จแล้ววันนี้ ✓',ready:'พร้อมเริ่ม',select:'เลือก',empty:'ยังไม่มีภารกิจที่สำเร็จ มาเริ่มกันเลยนะ ♡',completed:'สำเร็จ',timerDone:'หมดเวลาแล้ว! กดรับ XP ได้เลย',xpEarned:'เยี่ยมมาก! ได้รับ 5 XP ♡',alreadyDone:'ภารกิจนี้สำเร็จแล้ววันนี้',allDone:'เก่งมาก! ทำครบทุกภารกิจวันนี้แล้ว 🌷',started:'เริ่มจับเวลาแล้ว',paused:'พักเวลาแล้ว',resetDone:'รีเซ็ตเวลาแล้ว',levelUp:'เลเวลอัป! ยินดีด้วย ♡',day:'วันที่',mins:'นาที',secs:'วินาที'},
+    en:{welcome:'Hello, Praewphrao ♡',subtitle:'Little daily missions to take care of yourself',totalXp:'Total XP',level:'Level',journey:'Journey day',streak:'Day streak',levelProgress:'🌸 Level Progress',dailyMissions:'🧸 Daily Missions',timerTitle:'⏳ Mission Timer',chooseMission:'Choose an unlocked mission to begin',start:'Start timer',pause:'Pause',resume:'Resume',reset:'Reset',claim:'Completed! Claim XP ♡',timerNote:'When the timer ends, claim XP to save your mission',rewardGallery:'🎀 Reward Gallery',galleryHint:'Most recent completion time',footer:'Every little step is a lovely achievement ♡',locked:'🔒 Complete the previous mission first',done:'Completed today ✓',ready:'Ready to begin',select:'Select',empty:'No completed missions yet. Let’s begin ♡',completed:'Completed',timerDone:'Time is up! Claim your XP',xpEarned:'Lovely work! You earned 5 XP ♡',alreadyDone:'This mission is already completed today',allDone:'Amazing! All daily missions completed 🌷',started:'Timer started',paused:'Timer paused',resetDone:'Timer reset',levelUp:'Level up! Congratulations ♡',day:'Day',mins:'min',secs:'sec'}
+  };
+  let lang = localStorage.getItem(LANG_KEY) || 'th';
+  if (!words[lang]) lang = 'th';
+  let state = loadState();
+  let selectedId = null, remaining = 0, interval = null, timerRunning = false, timerFinished = false;
+  const $ = id => document.getElementById(id);
+  const today = () => new Date().toLocaleDateString('en-CA');
+  const t = key => words[lang][key] || key;
+  const missionName = m => m[lang];
+
+  function freshState() {
+    return {version:4,xp:0,startDate:today(),streak:0,lastStreakDate:null,doneByDate:{},lastCompleted:{}};
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return freshState();
+      const parsed = JSON.parse(raw);
+      const s = freshState();
+      if (parsed && typeof parsed === 'object') {
+        s.xp = Math.max(0,Number(parsed.xp)||0);
+        s.startDate = typeof parsed.startDate === 'string' ? parsed.startDate : s.startDate;
+        s.streak = Math.max(0,Number(parsed.streak)||0);
+        s.lastStreakDate = parsed.lastStreakDate || null;
+        s.doneByDate = parsed.doneByDate && typeof parsed.doneByDate === 'object' ? parsed.doneByDate : {};
+        s.lastCompleted = parsed.lastCompleted && typeof parsed.lastCompleted === 'object' ? parsed.lastCompleted : {};
+        // Migrate older five-task data by matching known task names/IDs. New tasks start incomplete.
+        const oldDone = Array.isArray(parsed.done) ? parsed.done : null;
+        if (oldDone && !s.doneByDate[today()]) {
+          const oldIds = ['bath','teeth','facewash','facecream','bodycream'];
+          const mapped = {};
+          oldIds.forEach((id,i) => { if (oldDone[i]) mapped[id] = true; });
+          s.doneByDate[today()] = mapped;
+        }
+      }
+      return s;
+    } catch (_) { return freshState(); }
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
+    catch (_) { showToast(lang==='th'?'บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์':'Could not save progress. Check browser storage.'); }
+  }
+  function dayDone() { return state.doneByDate[today()] || {}; }
+  function isDone(id) { return !!dayDone()[id]; }
+  function isUnlocked(index) { return index===0 || isDone(missions[index-1].id); }
+  function currentLevel() {
+    let index=0;
+    for (let i=0;i<levels.length;i++) if(state.xp>=levels[i].xp) index=i;
+    return index;
+  }
+  function nextLevel() { const i=currentLevel(); return levels[i+1] || null; }
+  function updateStreakIfComplete() {
+    const complete = missions.every(m=>isDone(m.id));
+    if (!complete || state.lastStreakDate===today()) return false;
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+    const y = yesterday.toLocaleDateString('en-CA');
+    state.streak = state.lastStreakDate===y ? state.streak+1 : 1;
+    state.lastStreakDate=today();
+    return true;
+  }
+  function render() {
+    document.documentElement.lang=lang;
+    document.body.classList.toggle('en',lang==='en');
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t(key))el.textContent=t(key);});
+    document.querySelectorAll('.lang-option').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+    $('xpValue').textContent=state.xp;
+    $('levelValue').textContent=currentLevel()+1;
+    const start = new Date(state.startDate+'T00:00:00');
+    const now = new Date(today()+'T00:00:00');
+    $('dayValue').textContent=Math.max(1,Math.floor((now-start)/86400000)+1);
+    $('streakValue').textContent=state.streak;
+    const li=currentLevel(), next=nextLevel(), base=levels[li].xp;
+    $('levelName').textContent=levels[li][lang];
+    $('levelXp').textContent=state.xp+' XP';
+    $('nextLevelXp').textContent=next ? next.xp+' XP' : 'MAX';
+    const pct=next ? Math.max(0,Math.min(100,(state.xp-base)/(next.xp-base)*100)) : 100;
+    $('levelFill').style.width=pct+'%';
+    const count=missions.filter(m=>isDone(m.id)).length;
+    $('missionCount').textContent=count+' / '+missions.length;
+    $('missionList').innerHTML='';
+    missions.forEach((m,i)=>{
+      const done=isDone(m.id), unlocked=isUnlocked(i);
+      const card=document.createElement('div');
+      card.className='mission'+(done?' done':'')+(!unlocked?' locked':'');
+      const status=done?t('done'):(!unlocked?t('locked'):t('ready'));
+      card.innerHTML=`<div class="mission-icon">${m.icon}</div><div class="mission-copy"><div class="mission-name"></div><div class="mission-status"></div></div><button class="mission-action" ${(!unlocked||done)?'disabled':''}></button>`;
+      card.querySelector('.mission-name').textContent=missionName(m);
+      card.querySelector('.mission-status').textContent=status;
+      const btn=card.querySelector('button');
+      btn.textContent=done?'✓':t('select');
+      btn.addEventListener('click',()=>selectMission(m.id));
+      $('missionList').appendChild(card);
+    });
+    renderGallery();
+    updateTimerUi();
+  }
+  function renderGallery() {
+    const box=$('gallery'); box.innerHTML='';
+   
