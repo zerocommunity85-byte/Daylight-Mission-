@@ -5,442 +5,361 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daily Care Quest</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #e99bbd;
-  --pink-dark: #cf719d;
-  --pink-light: #fff0f6;
-  --cream: #fffaf5;
-  --text: #735465;
-  --muted: #ad91a0;
-  --white: #ffffff;
-  --green: #9cc9ae;
-  --shadow: 0 8px 25px rgba(196, 125, 157, .12);
+  --pink:#e99bbd;
+  --pink-dark:#cf719d;
+  --pink-light:#fff0f6;
+  --text:#735465;
+  --muted:#ad91a0;
+  --shadow:0 8px 25px rgba(196,125,157,.12);
 }
 
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Nunito',sans-serif;
+  color:var(--text);
+  background:linear-gradient(145deg,#fff8fa,#fff0f5,#fffaf5);
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: 'Nunito', sans-serif;
-  color: var(--text);
-  background: linear-gradient(145deg, #fff8fa, #fff0f5, #fffaf5);
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button,input{font:inherit}
+button{cursor:pointer}
 
 /* LOGIN */
 
-.login-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: linear-gradient(145deg, #fff4f8, #ffe6f0);
+.login-screen{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:linear-gradient(145deg,#fff4f8,#ffe6f0);
 }
 
-.login-card {
-  width: 100%;
-  max-width: 390px;
-  padding: 35px 27px;
-  text-align: center;
-  background: white;
-  border: 1px solid #f8dce8;
-  border-radius: 28px;
-  box-shadow: var(--shadow);
+.login-card{
+  width:100%;
+  max-width:390px;
+  padding:35px 27px;
+  text-align:center;
+  background:white;
+  border:1px solid #f8dce8;
+  border-radius:28px;
+  box-shadow:var(--shadow);
 }
 
-.login-icon {
-  font-size: 55px;
-  margin-bottom: 10px;
+.login-icon{font-size:55px;margin-bottom:10px}
+
+.login-card h1{
+  margin:0;
+  color:var(--pink-dark);
+  font-size:28px;
+  font-weight:900;
 }
 
-.login-card h1 {
-  margin: 0;
-  color: var(--pink-dark);
-  font-size: 28px;
-  font-weight: 900;
+.login-card p{color:var(--muted);margin:8px 0 25px}
+
+.login-input{
+  width:100%;
+  padding:14px;
+  border:1px solid #f0d4e0;
+  border-radius:14px;
+  outline:none;
+  text-align:center;
+  letter-spacing:3px;
+  color:var(--text);
+  background:#fffafd;
 }
 
-.login-card p {
-  color: var(--muted);
-  margin: 8px 0 25px;
+.login-button{
+  width:100%;
+  margin-top:14px;
+  padding:13px;
+  border:none;
+  border-radius:14px;
+  background:var(--pink);
+  color:white;
+  font-weight:900;
 }
 
-.login-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #f0d4e0;
-  border-radius: 14px;
-  outline: none;
-  text-align: center;
-  letter-spacing: 3px;
-  color: var(--text);
-  background: #fffafd;
-}
-
-.login-input:focus {
-  border-color: var(--pink);
-}
-
-.login-button {
-  width: 100%;
-  margin-top: 14px;
-  padding: 13px;
-  border: none;
-  border-radius: 14px;
-  background: var(--pink);
-  color: white;
-  font-weight: 900;
-}
-
-.login-button:hover {
-  background: var(--pink-dark);
-}
-
-.login-error {
-  min-height: 22px;
-  margin-top: 12px;
-  color: #d66c86;
-  font-size: 13px;
+.login-error{
+  min-height:22px;
+  margin-top:12px;
+  color:#d66c86;
+  font-size:13px;
 }
 
 /* MAIN */
 
-#app {
-  display: none;
-  width: 100%;
-  max-width: 850px;
-  margin: auto;
-  padding: 22px 18px 50px;
+#app{
+  display:none;
+  width:100%;
+  max-width:850px;
+  margin:auto;
+  padding:22px 18px 50px;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 22px;
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:22px;
 }
 
-.brand {
-  font-size: 23px;
-  font-weight: 900;
-  color: var(--pink-dark);
+.brand{
+  font-size:23px;
+  font-weight:900;
+  color:var(--pink-dark);
 }
 
-.subtitle {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 700;
+.subtitle{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
 }
 
-.logout-button {
-  border: 1px solid #f2d8e3;
-  background: white;
-  color: var(--pink-dark);
-  border-radius: 12px;
-  padding: 9px 13px;
-  font-size: 12px;
-  font-weight: 800;
+.logout-button{
+  border:1px solid #f2d8e3;
+  background:white;
+  color:var(--pink-dark);
+  border-radius:12px;
+  padding:9px 13px;
+  font-size:12px;
+  font-weight:800;
 }
 
-.card {
-  background: rgba(255,255,255,.92);
-  border: 1px solid #f5e1e9;
-  border-radius: 22px;
-  padding: 19px;
-  box-shadow: var(--shadow);
-  margin-bottom: 17px;
+.card{
+  background:rgba(255,255,255,.92);
+  border:1px solid #f5e1e9;
+  border-radius:22px;
+  padding:19px;
+  box-shadow:var(--shadow);
+  margin-bottom:17px;
 }
 
-.profile {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.profile{display:flex;align-items:center;gap:16px}
+
+.profile img{
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid #f5c9dc;
+  background:var(--pink-light);
 }
 
-.profile img {
-  width: 75px;
-  height: 75px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #f5c9dc;
-  background: var(--pink-light);
+.profile h2{margin:0;font-size:20px;font-weight:900}
+.profile p{margin:3px 0 0;color:var(--muted);font-size:13px}
+
+.section-title{font-size:17px;font-weight:900;margin:0 0 14px}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
 }
 
-.profile h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 900;
+.stat{
+  padding:13px 6px;
+  border-radius:16px;
+  text-align:center;
+  background:#fff3f8;
 }
 
-.profile p {
-  margin: 3px 0 0;
-  color: var(--muted);
-  font-size: 13px;
+.stat-icon{font-size:21px}
+.stat-value{font-size:20px;font-weight:900;color:var(--pink-dark)}
+.stat-label{font-size:11px;color:var(--muted);font-weight:800}
+
+.progress-track{
+  width:100%;
+  height:10px;
+  overflow:hidden;
+  background:#f8e7ee;
+  border-radius:20px;
+  margin-top:9px;
 }
 
-.section-title {
-  font-size: 17px;
-  font-weight: 900;
-  margin: 0 0 14px;
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#f2b5cf,#d77fa9);
+  transition:width .3s;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.stat {
-  padding: 13px 6px;
-  border-radius: 16px;
-  text-align: center;
-  background: #fff3f8;
-}
-
-.stat-icon {
-  font-size: 21px;
-}
-
-.stat-value {
-  font-size: 20px;
-  font-weight: 900;
-  color: var(--pink-dark);
-}
-
-.stat-label {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 800;
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  overflow: hidden;
-  background: #f8e7ee;
-  border-radius: 20px;
-  margin-top: 9px;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 20px;
-  background: linear-gradient(90deg, #f2b5cf, #d77fa9);
-  transition: width .3s;
-}
-
-.level-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--muted);
+.level-info{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:800;
+  color:var(--muted);
 }
 
 /* MISSIONS */
 
-.mission-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+.mission-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
 }
 
-.mission {
-  min-width: 0;
-  min-height: 180px;
-  padding: 15px 9px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border: 1px solid #f4dce7;
-  border-radius: 19px;
-  background: white;
-  box-shadow: 0 4px 14px rgba(196,125,157,.07);
+.mission{
+  min-width:0;
+  min-height:180px;
+  padding:15px 9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  border:1px solid #f4dce7;
+  border-radius:19px;
+  background:white;
+  box-shadow:0 4px 14px rgba(196,125,157,.07);
 }
 
-.mission:last-child {
-  grid-column: 2;
+.mission:last-child{grid-column:2}
+
+.mission.locked{opacity:.48;background:#f8f5f6}
+.mission.completed{border:1px solid #b9ddc7;background:#f5fff8}
+
+.mission-icon{font-size:29px;margin-bottom:7px}
+.mission-name{font-size:13px;line-height:1.35;font-weight:900}
+.mission-time{margin-top:5px;color:var(--muted);font-size:11px;font-weight:800}
+.mission-status{margin-top:auto;padding-top:10px;font-size:11px;font-weight:900;color:var(--pink-dark)}
+.mission.completed .mission-status{color:#65a981}
+
+.mission-button{
+  margin-top:9px;
+  width:100%;
+  padding:8px 5px;
+  border:none;
+  border-radius:10px;
+  background:var(--pink-light);
+  color:var(--pink-dark);
+  font-size:11px;
+  font-weight:900;
 }
 
-.mission.locked {
-  opacity: .48;
-  background: #f8f5f6;
+.mission-button:disabled{cursor:not-allowed;opacity:.5}
+
+/* FLOW SCREENS */
+
+.flow-screen{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:500;
+  padding:22px;
+  background:linear-gradient(145deg,#fff4f8,#ffe8f1,#fffaf5);
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
 }
 
-.mission.completed {
-  border: 1px solid #b9ddc7;
-  background: #f5fff8;
+.flow-card{
+  width:100%;
+  max-width:400px;
+  padding:30px 23px;
+  background:white;
+  border:1px solid #f5dce7;
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  text-align:center;
 }
 
-.mission-icon {
-  font-size: 29px;
-  margin-bottom: 7px;
+.flow-icon{font-size:60px;margin-bottom:15px}
+
+.flow-title{
+  color:var(--pink-dark);
+  font-size:27px;
+  font-weight:900;
+  margin:0 0 10px;
 }
 
-.mission-name {
-  font-size: 13px;
-  line-height: 1.35;
-  font-weight: 900;
+.flow-description{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
 }
 
-.mission-time {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 800;
+.flow-time{
+  color:var(--pink-dark);
+  font-size:58px;
+  font-weight:900;
+  margin:20px 0;
+  font-variant-numeric:tabular-nums;
 }
 
-.mission-status {
-  margin-top: auto;
-  padding-top: 10px;
-  font-size: 11px;
-  font-weight: 900;
-  color: var(--pink-dark);
+.flow-buttons{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
 }
 
-.mission.completed .mission-status {
-  color: #65a981;
+.flow-button{
+  border:none;
+  border-radius:13px;
+  padding:12px 19px;
+  background:var(--pink);
+  color:white;
+  font-weight:900;
 }
 
-.mission-button {
-  margin-top: 9px;
-  width: 100%;
-  padding: 8px 5px;
-  border: none;
-  border-radius: 10px;
-  background: var(--pink-light);
-  color: var(--pink-dark);
-  font-size: 11px;
-  font-weight: 900;
+.flow-button.secondary{
+  background:var(--pink-light);
+  color:var(--pink-dark);
 }
 
-.mission-button:disabled {
-  cursor: not-allowed;
-  opacity: .5;
+.flow-button:disabled{opacity:.4;cursor:not-allowed}
+
+.flow-back{
+  margin-top:20px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-weight:800;
 }
 
-/* TIMER */
-
-.timer-box {
-  text-align: center;
+.footer{
+  text-align:center;
+  padding:18px 0;
+  color:#c5a5b4;
+  font-size:11px;
+  font-weight:800;
 }
 
-.timer-name {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
+.journey-text{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:700;
+  line-height:1.7;
 }
 
-.timer-display {
-  font-size: 48px;
-  font-weight: 900;
-  color: var(--pink-dark);
-  margin: 8px 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.action-button {
-  padding: 10px 17px;
-  border: none;
-  border-radius: 12px;
-  color: white;
-  background: var(--pink);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.action-button.secondary {
-  color: var(--pink-dark);
-  background: var(--pink-light);
-}
-
-.action-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-/* JOURNEY */
-
-.journey-text {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 700;
-  line-height: 1.7;
-}
-
-.footer {
-  text-align: center;
-  padding: 18px 0;
-  color: #c5a5b4;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-@media(max-width: 480px) {
-  #app {
-    padding: 17px 12px 35px;
-  }
-
-  .mission-list {
-    gap: 8px;
-  }
-
-  .mission {
-    min-height: 165px;
-    padding: 12px 5px;
-  }
-
-  .mission-name {
-    font-size: 11px;
-  }
-
-  .mission-time {
-    font-size: 10px;
-  }
-
-  .mission-button {
-    font-size: 10px;
-  }
-
-  .brand {
-    font-size: 19px;
-  }
+@media(max-width:480px){
+  #app{padding:17px 12px 35px}
+  .mission-list{gap:8px}
+  .mission{min-height:165px;padding:12px 5px}
+  .mission-name{font-size:11px}
+  .mission-time{font-size:10px}
+  .mission-button{font-size:10px}
+  .brand{font-size:19px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 
 <section class="login-screen" id="loginScreen">
   <div class="login-card">
@@ -466,7 +385,7 @@ button {
   </div>
 </section>
 
-<!-- MAIN WEBSITE -->
+<!-- MAIN PAGE -->
 
 <main id="app">
 
@@ -475,18 +394,13 @@ button {
       <div class="brand">🌸 Daily Care Quest</div>
       <div class="subtitle">YOUR DAILY SELF-CARE ADVENTURE</div>
     </div>
-
-    <button class="logout-button" id="logoutButton">
-      Log Out
-    </button>
+    <button class="logout-button" id="logoutButton">Log Out</button>
   </header>
 
   <section class="card profile">
-    <img
-      src="received_984303241048374.jpeg"
+    <img src="received_984303241048374.jpeg"
       alt="Profile"
-      onerror="this.style.display='none'"
-    >
+      onerror="this.style.display='none'">
     <div>
       <h2>Hello, Praewphrao! 💗</h2>
       <p>Make today a little more wonderful.</p>
@@ -495,20 +409,17 @@ button {
 
   <section class="card">
     <h3 class="section-title">Your Progress ✨</h3>
-
     <div class="stats">
       <div class="stat">
         <div class="stat-icon">⭐</div>
         <div class="stat-value" id="xpValue">0</div>
         <div class="stat-label">TOTAL XP</div>
       </div>
-
       <div class="stat">
         <div class="stat-icon">🏆</div>
         <div class="stat-value" id="levelValue">1</div>
         <div class="stat-label">LEVEL</div>
       </div>
-
       <div class="stat">
         <div class="stat-icon">🔥</div>
         <div class="stat-value" id="streakValue">0</div>
@@ -535,32 +446,7 @@ button {
     <div class="progress-track" style="margin-bottom:16px">
       <div class="progress-fill" id="dailyProgress"></div>
     </div>
-
     <div class="mission-list" id="missionList"></div>
-  </section>
-
-  <section class="card timer-box">
-    <h3 class="section-title">Mission Timer ⏰</h3>
-    <div class="timer-name" id="timerName">
-      Select an unlocked mission to begin.
-    </div>
-
-    <div class="timer-display" id="timerDisplay">00:00</div>
-
-    <div class="timer-buttons">
-      <button class="action-button" id="startTimer" disabled>
-        Start
-      </button>
-      <button class="action-button secondary" id="pauseTimer" disabled>
-        Pause
-      </button>
-      <button class="action-button secondary" id="resetTimer" disabled>
-        Reset
-      </button>
-      <button class="action-button" id="claimXP" disabled>
-        Claim 5 XP
-      </button>
-    </div>
   </section>
 
   <section class="card">
@@ -573,407 +459,404 @@ button {
   <div class="footer">
     MADE WITH LOVE · DAILY CARE QUEST 🌸
   </div>
-
 </main>
 
+<!-- READY SCREEN -->
+
+<section class="flow-screen" id="readyScreen">
+  <div class="flow-card">
+    <div class="flow-icon" id="readyIcon">🌷</div>
+    <h1 class="flow-title">Are you Ready?</h1>
+    <p class="flow-description" id="readyDescription">
+      Get ready for your next mission!
+    </p>
+    <button class="flow-button" id="continueButton">Continue →</button>
+    <br>
+    <button class="flow-back" id="readyBack">← Back to Missions</button>
+  </div>
+</section>
+
+<!-- TIMER SCREEN -->
+
+<section class="flow-screen" id="timerScreen">
+  <div class="flow-card">
+    <div class="flow-icon" id="timerIcon">⏰</div>
+    <h1 class="flow-title" id="timerTitle">Mission Timer</h1>
+    <p class="flow-description" id="timerDescription">
+      Focus on your mission!
+    </p>
+
+    <div class="flow-time" id="timerDisplay">00:00</div>
+
+    <div class="flow-buttons">
+      <button class="flow-button" id="startTimer">Start</button>
+      <button class="flow-button secondary" id="pauseTimer" disabled>Pause</button>
+      <button class="flow-button secondary" id="resetTimer">Reset</button>
+    </div>
+
+    <p id="timerMessage" class="flow-description">
+      Complete the timer to unlock your mission!
+    </p>
+
+    <button class="flow-button" id="completeMissionButton" disabled>
+      Complete Mission ✓
+    </button>
+
+    <br>
+    <button class="flow-back" id="timerBack">← Back</button>
+  </div>
+</section>
+
 <script>
-/* SETTINGS */
+/* CONFIGURATION */
 
 const ACCESS_CODE = "1/3/69";
-
-const missions = [
-  {
-    id: "bath",
-    name: "Take a Shower",
-    icon: "🛁",
-    seconds: 15 * 60
-  },
-  {
-    id: "teeth",
-    name: "Brush Your Teeth",
-    icon: "🪥",
-    seconds: 5 * 60
-  },
-  {
-    id: "dry",
-    name: "Dry Your Hair",
-    icon: "💨",
-    seconds: 3 * 60
-  },
-  {
-    id: "hair",
-    name: "Hair Care",
-    icon: "🧖",
-    seconds: 5 * 60
-  },
-  {
-    id: "face",
-    name: "Wash Your Face",
-    icon: "🫧",
-    seconds: 3 * 60
-  },
-  {
-    id: "facecream",
-    name: "Apply Face Cream",
-    icon: "🧴",
-    seconds: 3 * 60
-  },
-  {
-    id: "bodycream",
-    name: "Apply Body Lotion",
-    icon: "🌷",
-    seconds: 3 * 60
-  }
-];
-
 const STORAGE_KEY = "praewphraoDailyQuest_v3";
 
-function todayKey() {
-  const d = new Date();
+const missions = [
+  {id:"bath",name:"Take a Shower",icon:"🛁",seconds:900},
+  {id:"teeth",name:"Brush Your Teeth",icon:"🪥",seconds:300},
+  {id:"dry",name:"Dry Your Hair",icon:"💨",seconds:180},
+  {id:"hair",name:"Hair Care",icon:"🧖",seconds:300},
+  {id:"face",name:"Wash Your Face",icon:"🫧",seconds:180},
+  {id:"facecream",name:"Apply Face Cream",icon:"🧴",seconds:180},
+  {id:"bodycream",name:"Apply Body Lotion",icon:"🌷",seconds:180}
+];
+
+/* DATA */
+
+function todayKey(){
+  const d=new Date();
   return [
     d.getFullYear(),
-    String(d.getMonth() + 1).padStart(2, "0"),
-    String(d.getDate()).padStart(2, "0")
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
   ].join("-");
 }
 
-function createDefaultData() {
+function createDefaultData(){
   return {
-    xp: 0,
-    streak: 0,
-    lastCompletedDay: "",
-    firstVisit: todayKey(),
-    days: {}
+    xp:0,
+    streak:0,
+    lastCompletedDay:"",
+    firstVisit:todayKey(),
+    days:{}
   };
 }
 
 let data;
 
-try {
-  data = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    || createDefaultData();
-} catch {
-  data = createDefaultData();
+try{
+  data=JSON.parse(localStorage.getItem(STORAGE_KEY))||createDefaultData();
+}catch{
+  data=createDefaultData();
 }
 
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
 
-function getToday() {
-  if (!data.days[todayKey()]) {
-    data.days[todayKey()] = {
-      completed: []
-    };
+function getToday(){
+  const key=todayKey();
+  if(!data.days[key]){
+    data.days[key]={completed:[]};
     saveData();
   }
-
-  return data.days[todayKey()];
+  return data.days[key];
 }
 
-let selectedMission = null;
-let remainingSeconds = 0;
-let timerInterval = null;
-let timerFinished = false;
+function isCompleted(id){
+  return getToday().completed.includes(id);
+}
+
+function isUnlocked(index){
+  if(index===0)return true;
+  return missions.slice(0,index).every(m=>isCompleted(m.id));
+}
 
 /* LOGIN */
 
-const loginScreen = document.getElementById("loginScreen");
-const app = document.getElementById("app");
+const loginScreen=document.getElementById("loginScreen");
+const app=document.getElementById("app");
+const readyScreen=document.getElementById("readyScreen");
+const timerScreen=document.getElementById("timerScreen");
 
-function showApp() {
-  loginScreen.style.display = "none";
-  app.style.display = "block";
-  render();
-}
-
-document.getElementById("loginForm").addEventListener("submit", function(e) {
+document.getElementById("loginForm").addEventListener("submit",function(e){
   e.preventDefault();
 
-  const entered = document.getElementById("passwordInput").value;
+  const entered=document.getElementById("passwordInput").value;
 
-  if (entered === ACCESS_CODE) {
-    sessionStorage.setItem("dailyCareLoggedIn", "true");
-    document.getElementById("loginError").textContent = "";
+  if(entered===ACCESS_CODE){
+    sessionStorage.setItem("dailyCareLoggedIn","true");
+    document.getElementById("loginError").textContent="";
     showApp();
-  } else {
-    document.getElementById("loginError").textContent =
+  }else{
+    document.getElementById("loginError").textContent=
       "Incorrect access code. Please try again.";
   }
 });
 
-document.getElementById("logoutButton").addEventListener("click", function() {
+function showApp(){
+  loginScreen.style.display="none";
+  app.style.display="block";
+  render();
+}
+
+document.getElementById("logoutButton").addEventListener("click",function(){
   sessionStorage.removeItem("dailyCareLoggedIn");
   stopTimer();
-  app.style.display = "none";
-  loginScreen.style.display = "flex";
-  document.getElementById("passwordInput").value = "";
+  hideFlowScreens();
+  app.style.display="none";
+  loginScreen.style.display="flex";
+  document.getElementById("passwordInput").value="";
 });
 
-/* DATE AND JOURNEY */
+/* JOURNEY */
 
-function daysBetween(start, end) {
-  const a = new Date(start + "T00:00:00");
-  const b = new Date(end + "T00:00:00");
-  return Math.max(1, Math.floor((b - a) / 86400000) + 1);
-}
-
-/* MISSION SYSTEM */
-
-function isCompleted(id) {
-  return getToday().completed.includes(id);
-}
-
-function isUnlocked(index) {
-  if (index === 0) return true;
-
-  return missions
-    .slice(0, index)
-    .every(m => isCompleted(m.id));
-}
-
-function completeMission(id) {
-  const today = getToday();
-
-  if (today.completed.includes(id)) return;
-
-  const index = missions.findIndex(m => m.id === id);
-
-  if (index < 0 || !isUnlocked(index)) return;
-
-  today.completed.push(id);
-  data.xp += 5;
-
-  const allComplete = missions.every(m =>
-    today.completed.includes(m.id)
-  );
-
-  if (allComplete && data.lastCompletedDay !== todayKey()) {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    const yesterdayKey = [
-      yesterday.getFullYear(),
-      String(yesterday.getMonth() + 1).padStart(2, "0"),
-      String(yesterday.getDate()).padStart(2, "0")
-    ].join("-");
-
-    data.streak = data.lastCompletedDay === yesterdayKey
-      ? data.streak + 1
-      : 1;
-
-    data.lastCompletedDay = todayKey();
-  }
-
-  saveData();
-  stopTimer();
-  selectedMission = null;
-  remainingSeconds = 0;
-  timerFinished = false;
-
-  render();
+function daysBetween(start,end){
+  const a=new Date(start+"T00:00:00");
+  const b=new Date(end+"T00:00:00");
+  return Math.max(1,Math.floor((b-a)/86400000)+1);
 }
 
 /* RENDER */
 
-function render() {
-  const today = getToday();
-  const completedCount = missions.filter(m =>
+function render(){
+  const today=getToday();
+  const completedCount=missions.filter(m=>
     today.completed.includes(m.id)
   ).length;
 
-  const level = Math.floor(data.xp / 50) + 1;
-  const currentLevelXP = data.xp % 50;
+  const level=Math.floor(data.xp/50)+1;
+  const currentLevelXP=data.xp%50;
 
-  document.getElementById("xpValue").textContent = data.xp;
-  document.getElementById("levelValue").textContent = level;
-  document.getElementById("streakValue").textContent = data.streak;
+  document.getElementById("xpValue").textContent=data.xp;
+  document.getElementById("levelValue").textContent=level;
+  document.getElementById("streakValue").textContent=data.streak;
 
-  document.getElementById("levelText").textContent =
-    "Level " + level;
+  document.getElementById("levelText").textContent="Level "+level;
+  document.getElementById("levelProgressText").textContent=
+    currentLevelXP+" / 50 XP";
 
-  document.getElementById("levelProgressText").textContent =
-    currentLevelXP + " / 50 XP";
+  document.getElementById("levelProgress").style.width=
+    (currentLevelXP/50*100)+"%";
 
-  document.getElementById("levelProgress").style.width =
-    (currentLevelXP / 50 * 100) + "%";
+  document.getElementById("missionProgressText").textContent=
+    completedCount+" / 7 missions completed today.";
 
-  document.getElementById("missionProgressText").textContent =
-    completedCount + " / 7 missions completed today.";
+  document.getElementById("dailyProgress").style.width=
+    (completedCount/7*100)+"%";
 
-  document.getElementById("dailyProgress").style.width =
-    (completedCount / 7 * 100) + "%";
-
-  document.getElementById("journeyText").textContent =
-    "You have been on your self-care journey for " +
-    daysBetween(data.firstVisit, todayKey()) +
+  document.getElementById("journeyText").textContent=
+    "You have been on your self-care journey for "+
+    daysBetween(data.firstVisit,todayKey())+
     " day(s). Every little step counts! 💗";
 
-  const list = document.getElementById("missionList");
-  list.innerHTML = "";
+  const list=document.getElementById("missionList");
+  list.innerHTML="";
 
-  missions.forEach((mission, index) => {
-    const completed = isCompleted(mission.id);
-    const unlocked = isUnlocked(index);
+  missions.forEach((mission,index)=>{
+    const completed=isCompleted(mission.id);
+    const unlocked=isUnlocked(index);
 
-    const minutes = mission.seconds / 60;
+    const card=document.createElement("div");
+    card.className="mission";
 
-    const card = document.createElement("div");
-    card.className = "mission";
+    if(completed)card.classList.add("completed");
+    if(!unlocked)card.classList.add("locked");
 
-    if (completed) card.classList.add("completed");
-    if (!unlocked) card.classList.add("locked");
+    const icon=document.createElement("div");
+    icon.className="mission-icon";
+    icon.textContent=mission.icon;
 
-    const icon = document.createElement("div");
-    icon.className = "mission-icon";
-    icon.textContent = mission.icon;
+    const name=document.createElement("div");
+    name.className="mission-name";
+    name.textContent=mission.name;
 
-    const name = document.createElement("div");
-    name.className = "mission-name";
-    name.textContent = mission.name;
+    const time=document.createElement("div");
+    time.className="mission-time";
+    time.textContent=(mission.seconds/60)+" min · 5 XP";
 
-    const time = document.createElement("div");
-    time.className = "mission-time";
-    time.textContent = minutes + " min · 5 XP";
+    const status=document.createElement("div");
+    status.className="mission-status";
+    status.textContent=completed?"✓ COMPLETED":
+      unlocked?"UNLOCKED":"🔒 LOCKED";
 
-    const status = document.createElement("div");
-    status.className = "mission-status";
-    status.textContent = completed
-      ? "✓ COMPLETED"
-      : unlocked
-        ? "UNLOCKED"
-        : "🔒 LOCKED";
+    const button=document.createElement("button");
+    button.className="mission-button";
+    button.textContent=completed?"Completed":
+      unlocked?"Select Mission":"Locked";
+    button.disabled=completed||!unlocked;
 
-    const button = document.createElement("button");
-    button.className = "mission-button";
+    button.addEventListener("click",()=>selectMission(index));
 
-    button.textContent = completed
-      ? "Completed"
-      : unlocked
-        ? "Select Mission"
-        : "Locked";
-
-    button.disabled = completed || !unlocked;
-
-    button.addEventListener("click", function() {
-      selectMission(index);
-    });
-
-    card.append(icon, name, time, status, button);
+    card.append(icon,name,time,status,button);
     list.appendChild(card);
   });
 }
 
-/* TIMER */
+/* MISSION FLOW */
 
-function formatTime(seconds) {
-  const min = Math.floor(seconds / 60);
-  const sec = seconds % 60;
+let selectedMission=null;
+let remainingSeconds=0;
+let timerInterval=null;
+let timerFinished=false;
 
-  return String(min).padStart(2, "0") + ":" +
-    String(sec).padStart(2, "0");
+function hideFlowScreens(){
+  readyScreen.style.display="none";
+  timerScreen.style.display="none";
 }
 
-function updateTimerDisplay() {
-  document.getElementById("timerDisplay").textContent =
-    formatTime(remainingSeconds);
-}
-
-function selectMission(index) {
-  if (!isUnlocked(index) || isCompleted(missions[index].id)) return;
-
-  stopTimer();
-
-  selectedMission = missions[index];
-  remainingSeconds = selectedMission.seconds;
-  timerFinished = false;
-
-  document.getElementById("timerName").textContent =
-    selectedMission.icon + " " + selectedMission.name;
-
-  document.getElementById("startTimer").disabled = false;
-  document.getElementById("pauseTimer").disabled = true;
-  document.getElementById("resetTimer").disabled = false;
-  document.getElementById("claimXP").disabled = true;
-
-  updateTimerDisplay();
-}
-
-function stopTimer() {
-  if (timerInterval) {
+function stopTimer(){
+  if(timerInterval){
     clearInterval(timerInterval);
-    timerInterval = null;
+    timerInterval=null;
   }
 }
 
-function startTimer() {
-  if (!selectedMission || timerFinished || timerInterval) return;
+function formatTime(seconds){
+  const min=Math.floor(seconds/60);
+  const sec=seconds%60;
+  return String(min).padStart(2,"0")+":"+
+    String(sec).padStart(2,"0");
+}
 
-  document.getElementById("startTimer").disabled = true;
-  document.getElementById("pauseTimer").disabled = false;
+function updateTimerDisplay(){
+  document.getElementById("timerDisplay").textContent=
+    formatTime(remainingSeconds);
+}
 
-  timerInterval = setInterval(function() {
-    if (remainingSeconds > 0) {
+/* SELECT MISSION */
+
+function selectMission(index){
+  if(!isUnlocked(index)||isCompleted(missions[index].id))return;
+
+  stopTimer();
+  selectedMission=missions[index];
+  remainingSeconds=selectedMission.seconds;
+  timerFinished=false;
+
+  document.getElementById("readyIcon").textContent=
+    selectedMission.icon;
+
+  document.getElementById("readyDescription").textContent=
+    "Your mission is: "+selectedMission.name+
+    ". Are you ready to begin?";
+
+  readyScreen.style.display="flex";
+  timerScreen.style.display="none";
+}
+
+/* CONTINUE */
+
+document.getElementById("continueButton").addEventListener("click",function(){
+  if(!selectedMission)return;
+
+  remainingSeconds=selectedMission.seconds;
+  timerFinished=false;
+
+  document.getElementById("timerIcon").textContent=
+    selectedMission.icon;
+
+  document.getElementById("timerTitle").textContent=
+    selectedMission.name;
+
+  document.getElementById("timerDescription").textContent=
+    "Stay focused and enjoy your self-care time!";
+
+  document.getElementById("timerMessage").textContent=
+    "Complete the timer to unlock your mission!";
+
+  document.getElementById("startTimer").disabled=false;
+  document.getElementById("pauseTimer").disabled=true;
+  document.getElementById("resetTimer").disabled=false;
+  document.getElementById("completeMissionButton").disabled=true;
+
+  updateTimerDisplay();
+
+  readyScreen.style.display="none";
+  timerScreen.style.display="flex";
+});
+
+/* TIMER CONTROLS */
+
+function startTimer(){
+  if(!selectedMission||timerFinished||timerInterval)return;
+
+  document.getElementById("startTimer").disabled=true;
+  document.getElementById("pauseTimer").disabled=false;
+
+  timerInterval=setInterval(function(){
+    if(remainingSeconds>0){
       remainingSeconds--;
       updateTimerDisplay();
     }
 
-    if (remainingSeconds <= 0) {
+    if(remainingSeconds<=0){
       stopTimer();
-      timerFinished = true;
+      timerFinished=true;
 
-      document.getElementById("timerName").textContent =
-        "🎉 Time is up! Claim your reward.";
+      document.getElementById("timerMessage").textContent=
+        "🎉 Time is up! Your mission is now unlocked.";
 
-      document.getElementById("startTimer").disabled = true;
-      document.getElementById("pauseTimer").disabled = true;
-      document.getElementById("claimXP").disabled = false;
+      document.getElementById("startTimer").disabled=true;
+      document.getElementById("pauseTimer").disabled=true;
+      document.getElementById("resetTimer").disabled=true;
+      document.getElementById("completeMissionButton").disabled=false;
     }
-  }, 1000);
+  },1000);
 }
 
-function pauseTimer() {
+function pauseTimer(){
   stopTimer();
-  document.getElementById("startTimer").disabled =
-    !selectedMission || timerFinished;
-
-  document.getElementById("pauseTimer").disabled = true;
+  document.getElementById("startTimer").disabled=
+    !selectedMission||timerFinished;
+  document.getElementById("pauseTimer").disabled=true;
 }
 
-function resetTimer() {
-  if (!selectedMission) return;
+function resetTimer(){
+  if(!selectedMission)return;
 
   stopTimer();
-  remainingSeconds = selectedMission.seconds;
-  timerFinished = false;
+  remainingSeconds=selectedMission.seconds;
+  timerFinished=false;
 
-  document.getElementById("timerName").textContent =
-    selectedMission.icon + " " + selectedMission.name;
+  document.getElementById("startTimer").disabled=false;
+  document.getElementById("pauseTimer").disabled=true;
+  document.getElementById("resetTimer").disabled=false;
+  document.getElementById("completeMissionButton").disabled=true;
 
-  document.getElementById("startTimer").disabled = false;
-  document.getElementById("pauseTimer").disabled = true;
-  document.getElementById("claimXP").disabled = true;
+  document.getElementById("timerMessage").textContent=
+    "Complete the timer to unlock your mission!";
 
   updateTimerDisplay();
 }
 
-document.getElementById("startTimer").addEventListener("click", startTimer);
-document.getElementById("pauseTimer").addEventListener("click", pauseTimer);
-document.getElementById("resetTimer").addEventListener("click", resetTimer);
+/* COMPLETE MISSION */
 
-document.getElementById("claimXP").addEventListener("click", function() {
-  if (!selectedMission || !timerFinished) return;
-  completeMission(selectedMission.id);
-});
+function completeMission(id){
+  const today=getToday();
 
-/* INITIALIZE */
+  if(today.completed.includes(id))return;
 
-updateTimerDisplay();
+  const index=missions.findIndex(m=>m.id===id);
+  if(index<0||!isUnlocked(index))return;
 
-if (sessionStorage.getItem("dailyCareLoggedIn") === "true") {
-  showApp();
-}
-</script>
+  today.completed.push(id);
+  data.xp+=5;
 
-</body>
-</html>
+  const allComplete=missions.every(m=>
+    today.completed.includes(m.id)
+  );
+
+  if(allComplete&&data.lastCompletedDay!==todayKey()){
+    const yesterday=new Date();
+    yesterday.setDate(yesterday.getDate()-1);
+
+    const yesterdayKey=[
+      yesterday.getFullYear(),
+      String(yesterday.getMonth()+1).padStart(2,"0"),
+      String(yesterday.getDate()).padStart(2,"0")
+    ].join("-");
+
+    data.streak=data.lastCompletedDay==
